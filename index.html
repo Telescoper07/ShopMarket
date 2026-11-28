@@ -3,17 +3,25 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
-    <title>ShopMarket</title>
+    <title>نظام إدارة السوبر ماركت</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="manifest" href="manifest.json?v=3">
+    <link rel="manifest" href="manifest.json?v=2">
     <meta name="theme-color" content="#0d6efd">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="ShopMarket">
+    <meta name="apple-mobile-web-app-title" content="إدارة النقود">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+    <meta name="theme-color" content="#0d6efd">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="إدارة النقود">
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
@@ -153,7 +161,7 @@
         #welcomeScreen {
             display: none;
             position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(135deg, #1e2a5a 0%, #2a3a7a 100%);
+            background: linear-gradient(160deg, #06142e 0%, #0a1f44 55%, #0d2a5c 100%);
             z-index: 9997;
             padding: 20px; overflow-y: auto;
         }
@@ -710,11 +718,7 @@
 #loginScreen .lang-toggle,#welcomeScreen .lang-toggle{position:absolute;top:14px;inset-inline-end:14px}
 .login-card{position:relative}
 #welcomeScreen .lang-toggle{background:rgba(255,255,255,.2);position:fixed}
-
-
-
-
-/* ===== زر تثبيت التطبيق (أسفل النافذة) ===== */
+#welcomeScreen .welcome-sep{height:1px;max-width:800px;margin:7px auto 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}#welcomeScreen .welcome-grid2{margin-top:8px}#welcomeScreen .welcome-grid2:empty,#welcomeScreen .welcome-sep.hide{display:none}
 /* ===== زر تثبيت التطبيق (أسفل النافذة) ===== */
 #installBar {
   display: none;
@@ -1704,6 +1708,8 @@ body.has-install-bar { padding-bottom: 80px; }
                 <div class="welcome-subtitle">مرحباً بك في نظام الإدارة المتكامل</div>
             </div>
             <div class="welcome-grid" id="welcomeGrid"></div>
+            <div class="welcome-sep" id="welcomeSep"></div>
+            <div class="welcome-grid welcome-grid2" id="welcomeGrid2"></div>
             <div style="text-align: center; margin-top: 25px;">
                 <button class="welcome-logout" id="welcomeLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج</button>
             </div>
@@ -1851,6 +1857,7 @@ body.has-install-bar { padding-bottom: 80px; }
                             <!-- زر إضافة/إخفاء صف الإدخال -->
                             <div style="display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; margin-bottom:10px;">
                                 <div style="display:flex; gap:8px; align-items:center; justify-self:start;">
+                                    <button class="btn btn-primary btn-sm" id="printFilteredProductsBtn" title="طباعة الجدول" aria-label="طباعة الجدول" style="background:#0d6efd; color:white; width:36px; height:31px; padding:0;"><i class="fas fa-print"></i></button>
                                     <button class="btn btn-success btn-sm" id="showAddProductRowBtn" style="background:#28a745; color:white;">
                                         <i class="fas fa-plus-circle me-1"></i> إضافة منتج
                                     </button>
@@ -1860,9 +1867,6 @@ body.has-install-bar { padding-bottom: 80px; }
                                 </div>
                                 <div style="justify-self:center; display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap;">
                                     <div id="loadMoreProductsContainer" style="display:flex; align-items:center;"></div>
-                                    <button class="btn btn-primary btn-sm" id="printFilteredProductsBtn" style="padding:8px 20px; white-space:nowrap; background:#0d6efd; color:white;">
-                                        <i class="fas fa-print me-1"></i> طباعة الجدول
-                                    </button>
                                 </div>
                                 <div style="justify-self:end;"></div>
                             </div>
@@ -2440,6 +2444,7 @@ body.has-install-bar { padding-bottom: 80px; }
     <div class="card-body">
       <div id="rptFilters" class="rpt-filters"></div>
       <div id="rptSummary" class="rpt-summary"></div>
+      <div id="rptGroup"></div>
       <div class="rpt-actions">
         <span id="rptCount" class="text-muted small"></span>
         <span class="ms-auto"></span>
@@ -2448,7 +2453,7 @@ body.has-install-bar { padding-bottom: 80px; }
         <button type="button" class="btn btn-sm btn-secondary" id="rptPrint"><i class="fas fa-print"></i> طباعة</button>
       </div>
       <div class="table-responsive" style="max-height:60vh;overflow:auto;">
-        <table class="table table-bordered table-hover table-sm rpt-table" id="rptTable"><thead></thead><tbody></tbody></table>
+        <table class="table table-bordered table-hover table-sm rpt-table" id="rptTable"><thead></thead><tbody></tbody><tfoot></tfoot></table>
       </div>
     </div>
   </div>
@@ -2743,10 +2748,9 @@ body.has-install-bar { padding-bottom: 80px; }
         </div>
     </div>
 
-
+ 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-
     <script>
         // ===================================================================
         // روابط السكربتات المنفصلة
@@ -2765,7 +2769,7 @@ body.has-install-bar { padding-bottom: 80px; }
         // ===== مستخدمو النظام: جدول ComputerUser في جوجل شيت =====
         // ضع هنا رابط الـ Web app بعد نشر ملف ComputerUser.gs (ينتهي بـ /exec).
         // إذا تُرك فارغاً يعمل التخزين محلياً على هذا المتصفح فقط.
-        const COMPUTER_USER_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxMjx37fegTU6S4XEm-0byACKAH8pV7paVt2tm09DJiOR6fARi0mxC7NC4TsWgI0crLYw/exec';
+       const COMPUTER_USER_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxMjx37fegTU6S4XEm-0byACKAH8pV7paVt2tm09DJiOR6fARi0mxC7NC4TsWgI0crLYw/exec';
         const COMPUTER_USER_SHEET_ID   = '1XhW46QIKp2c01u3C5uliIgL1rhAhmpLTzct8lvVcV6A';
         const COMPUTER_USER_SHEET_NAME = 'ComputerUser';
         const ACTIVATION_PHONE = '95209623';
@@ -2849,7 +2853,7 @@ const WINDOWS = [
 
 function renderWelcomeCards() {
     const grid = document.getElementById('welcomeGrid');
-    grid.innerHTML = '';
+    grid.innerHTML = ''; document.getElementById('welcomeGrid2').innerHTML = '';
     WINDOWS.forEach(win => {
         // ✅ إذا لم يكن هناك permission → يظهر للجميع
         const hasPermission = !win.permission || (currentUser && currentUser[win.permission] === 'TRUE');
@@ -2862,9 +2866,10 @@ function renderWelcomeCards() {
                 if (win.isExternal) globalThis.open(win.url, '_blank');
                 else openWindow(win.id);
             });
-            grid.appendChild(card);
+            (win.id === 'reports' ? document.getElementById('welcomeGrid2') : grid).appendChild(card);
         }
     });
+    document.getElementById('welcomeSep').classList.toggle('hide', !document.getElementById('welcomeGrid2').children.length);
 
     if (currentUser && currentUser.adminCompany === 'TRUE') {
         const companyCard = document.createElement('div');
@@ -8697,7 +8702,7 @@ function deleteBill(billNo) {
 }
 
     </script>
-<script>
+    <script>
 /* ===================================================================
    الكاشير — يعتمد على: allProducts, isProductsLoaded, loadProducts,
    currentUser, allBills, computePaymentStatus, getBillStatusInfo,
@@ -8922,6 +8927,7 @@ function cashierPopupAdd(id) {
     if (!p) return;
     if (cashierAddProduct(p)) showToast('✅ ' + p.ProdName, 'success', 700);
     const inp = $c('popup-product-search'); inp.focus(); inp.select();
+    closeProductsPopup();
 }
 
 function handlePopupBarcodeEnter(e) {
@@ -9289,7 +9295,7 @@ function bindCashierEvents() {
 }
 
 /* ===================== التقارير ===================== */
-const RPT = { type: null, rows: [], cols: [], summary: [], loaded: {}, ready: false };
+const RPT = { type: null, view: 'sales', rows: [], cols: [], summary: [], totals: null, groupHtml: '', loaded: {}, ready: false };
 const rEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rNum = v => parseFloat(v) || 0;
 const r3 = v => (Math.round((rNum(v) + Number.EPSILON) * 1000) / 1000).toFixed(3);
@@ -9314,7 +9320,10 @@ function initReports() {
         document.getElementById('rptExport').addEventListener('click', exportReport);
         document.getElementById('rptPrint').addEventListener('click', printReport);
         document.getElementById('rptFilters').addEventListener('input', renderReport);
-        document.getElementById('rptFilters').addEventListener('change', renderReport);
+        document.getElementById('rptFilters').addEventListener('change', e => {
+            if (e.target && e.target.id === 'rfView') { RPT.view = e.target.value; buildFilters(RPT.type, RPT.view); }
+            renderReport();
+        });
         RPT.ready = true;
     }
     if (!allowed.length) {
@@ -9345,32 +9354,67 @@ async function rptFetch(type) {
     return [];
 }
 
+// التقارير التي تحتاج بيانات إضافية
+const RPT_NEEDS = { users: ['users', 'bills'], bills: ['bills'], orders: ['orders'], products: ['products', 'bills'] };
+
 async function setReportType(type, reload) {
     RPT.type = type;
     document.querySelectorAll('#rptTypes button').forEach(b => {
         const on = b.dataset.t === type;
         b.classList.toggle('btn-light', on); b.classList.toggle('btn-outline-light', !on);
     });
-    buildFilters(type);
+    buildFilters(type, RPT.view);
     const tb = document.querySelector('#rptTable tbody');
     document.querySelector('#rptTable thead').innerHTML = '';
+    document.querySelector('#rptTable tfoot').innerHTML = '';
+    document.getElementById('rptGroup').innerHTML = '';
     tb.innerHTML = '<tr><td class="text-center p-4"><span class="spinner-border spinner-border-sm me-2"></span>جار التحميل...</td></tr>';
     try {
-        if (reload || !RPT.loaded[type]) RPT.loaded[type] = await rptFetch(type);
+        for (const n of RPT_NEEDS[type]) {
+            if (reload || !RPT.loaded[n]) RPT.loaded[n] = await rptFetch(n);
+        }
         renderReport();
     } catch (e) {
         tb.innerHTML = '<tr><td class="text-center text-danger p-4">' + rEsc(e.message) + '</td></tr>';
     }
 }
 
-function buildFilters(type) {
+/* ---------- عناصر الفلاتر ---------- */
+const fF = (label, html, st) => '<div' + (st ? ' style="' + st + '"' : '') + '><label>' + label + '</label>' + html + '</div>';
+const fT = (id, ph) => '<input type="text" id="' + id + '" class="form-control form-control-sm" placeholder="' + ph + '">';
+const fD = id => '<input type="date" id="' + id + '" class="form-control form-control-sm">';
+const fS = (id, opts) => '<select id="' + id + '" class="form-select form-select-sm">' + opts.map(o => '<option value="' + o[0] + '">' + o[1] + '</option>').join('') + '</select>';
+const RANK = [['most', '🔼 الأكثر'], ['least', '🔽 الأقل']];
+const BY = [['qty', 'حسب الكمية'], ['amount', 'حسب المبلغ']];
+const TOP = [['0', 'الكل'], ['10', 'أول 10'], ['20', 'أول 20'], ['50', 'أول 50']];
+
+function buildFilters(type, view) {
     const f = document.getElementById('rptFilters');
-    const dates = '<div><label>من تاريخ</label><input type="date" id="rfFrom" class="form-control form-control-sm"></div><div><label>إلى تاريخ</label><input type="date" id="rfTo" class="form-control form-control-sm"></div>';
-    const search = '<div style="flex:1;min-width:180px;"><label>بحث</label><input type="text" id="rfSearch" class="form-control form-control-sm" placeholder="بحث..."></div>';
-    if (type === 'users') f.innerHTML = search + '<div><label>الحالة</label><select id="rfStatus" class="form-select form-select-sm"><option value="">الكل</option><option value="active">فعّال</option><option value="soon">ينتهي خلال 3 أيام</option><option value="expired">منتهي</option></select></div>';
-    else if (type === 'bills') f.innerHTML = search + dates + '<div><label>الحالة</label><select id="rfStatus" class="form-select form-select-sm"><option value="">الكل</option><option>غير مدفوع</option><option>مدفوع جزئي</option><option>مدفوع كامل</option></select></div>';
-    else if (type === 'orders') f.innerHTML = search + dates + '<div><label>الحالة</label><select id="rfStatus" class="form-select form-select-sm"><option value="">الكل</option><option value="Pendding">جديد</option><option value="Confirmed">مؤكد</option><option value="Delivered">تم التوصيل</option><option value="Cancelled">ملغي</option></select></div>';
-    else f.innerHTML = search + '<div><label>القسم</label><select id="rfSection" class="form-select form-select-sm"><option value="">كل الأقسام</option></select></div><div><label>المخزون</label><select id="rfStatus" class="form-select form-select-sm"><option value="">الكل</option><option value="out">نفد</option><option value="low">منخفض (5 أو أقل)</option><option value="ok">متوفر</option></select></div>';
+    const dates = fF('من تاريخ', fD('rfFrom')) + fF('إلى تاريخ', fD('rfTo'));
+    if (type === 'users') {
+        f.innerHTML = fF('بحث باسم المستخدم', fT('rfSearch', 'اسم أو هاتف...'), 'flex:1;min-width:180px;') + dates +
+            fF('الترتيب', fS('rfRank', [['most', '🔼 الأكثر مبيعاً'], ['least', '🔽 الأقل مبيعاً'], ['name', 'الاسم']])) + fF('العدد', fS('rfTop', TOP));
+    } else if (type === 'bills') {
+        f.innerHTML = fF('بحث', fT('rfSearch', 'رقم الفاتورة / الزبون / الهاتف'), 'flex:1;min-width:180px;') + fF('المستخدم (الكاشير)', fT('rfUser', 'اسم المستخدم')) + dates +
+            fF('الحالة', fS('rfStatus', [['', 'الكل'], ['غير مدفوع', 'غير مدفوع'], ['مدفوع جزئي', 'مدفوع جزئي'], ['مدفوع كامل', 'مدفوع كامل']])) +
+            fF('الترتيب', fS('rfRank', [['new', 'الأحدث'], ['most', '🔼 الأعلى مبلغاً'], ['least', '🔽 الأقل مبلغاً']]));
+    } else if (type === 'orders') {
+        f.innerHTML = fF('بحث باسم المنتج', fT('rfSearch', 'اسم المنتج...'), 'flex:1;min-width:180px;') + fF('الزبون', fT('rfUser', 'اسم أو هاتف')) + dates +
+            fF('الحالة', fS('rfStatus', [['active', 'عدا الملغي'], ['', 'الكل'], ['Pendding', 'جديد'], ['Confirmed', 'مؤكد'], ['Delivered', 'تم التوصيل'], ['Cancelled', 'ملغي']])) +
+            fF('الترتيب', fS('rfRank', RANK)) + fF('المعيار', fS('rfBy', BY)) + fF('العدد', fS('rfTop', TOP));
+    } else {
+        const v = fF('نوع التقرير', fS('rfView', [['sales', 'المبيعات (الأكثر/الأقل)'], ['stock', 'المخزون']]));
+        if (view === 'stock') {
+            f.innerHTML = v + fF('بحث', fT('rfSearch', 'منتج / باركود / مورد'), 'flex:1;min-width:180px;') +
+                fF('القسم', '<select id="rfSection" class="form-select form-select-sm"><option value="">كل الأقسام</option></select>') +
+                fF('المخزون', fS('rfStatus', [['', 'الكل'], ['out', 'نفد'], ['low', 'منخفض (≤5)'], ['ok', 'متوفر']]));
+        } else {
+            f.innerHTML = v + fF('بحث باسم المنتج', fT('rfSearch', 'اسم المنتج / باركود...'), 'flex:1;min-width:180px;') + fF('المستخدم (الكاشير)', fT('rfUser', 'اسم المستخدم')) + dates +
+                fF('الترتيب', fS('rfRank', RANK)) + fF('المعيار', fS('rfBy', BY)) + fF('العدد', fS('rfTop', TOP)) +
+                '<div style="display:flex;align-items:end;"><label style="display:flex;gap:5px;align-items:center;margin:0;"><input type="checkbox" id="rfZero"> إظهار غير المباعة</label></div>';
+        }
+        const sel = document.getElementById('rfView'); if (sel) sel.value = view === 'stock' ? 'stock' : 'sales';
+    }
 }
 
 function userExpState(u) {
@@ -9385,43 +9429,102 @@ function userExpState(u) {
     return { key: 'active', text: 'فعّال' };
 }
 
+/* تجميع أسطر المنتجات (مفصولة بفواصل) لكل اسم منتج */
+function aggLines(docs, f) {
+    const map = new Map();
+    docs.forEach(d => {
+        const names = String(d[f.name] || '').split(','), q = String(d[f.qty] || '').split(','), px = String(d[f.pxq] || '').split(','),
+            vt = String(d[f.vat] || '').split(','), am = String(d[f.amt] || '').split(','), sc = String(d[f.sec] || '').split(',');
+        names.forEach((n, i) => {
+            n = n.trim(); if (!n) return;
+            let r = map.get(n);
+            if (!r) { r = { name: n, section: '', docs: 0, qty: 0, net: 0, vat: 0, total: 0 }; map.set(n, r); }
+            r.docs++; r.qty += rNum(q[i]); r.net += rNum(px[i]); r.vat += rNum(vt[i]); r.total += rNum(am[i]);
+            const s = (sc[i] || '').trim(); if (s && s !== '-' && !r.section) r.section = s;
+        });
+    });
+    return [...map.values()];
+}
+const inRange = (v, from, to) => (!from || rDay(v) >= from) && (!to || rDay(v) <= to);
+const lc = v => String(v == null ? '' : v).toLowerCase();
+
+function rankRows(rows, rank, by, top) {
+    const key = by === 'amount' ? (r => r.total) : (r => r.qty);
+    rows.sort((a, b) => rank === 'least' ? key(a) - key(b) : key(b) - key(a));
+    return top > 0 ? rows.slice(0, top) : rows;
+}
+
 function renderReport() {
-    const type = RPT.type, data = RPT.loaded[type] || [];
-    const q = (document.getElementById('rfSearch') || {}).value;
-    const term = (q || '').trim().toLowerCase();
-    const st = (document.getElementById('rfStatus') || {}).value || '';
-    const from = (document.getElementById('rfFrom') || {}).value || '';
-    const to = (document.getElementById('rfTo') || {}).value || '';
-    const has = (...vals) => !term || vals.some(v => String(v == null ? '' : v).toLowerCase().includes(term));
-    let rows = [], cols = [], summary = [];
+    const type = RPT.type;
+    const val = id => { const e = document.getElementById(id); return e ? e.value : ''; };
+    const term = val('rfSearch').trim().toLowerCase();
+    const userTerm = val('rfUser').trim().toLowerCase();
+    const from = val('rfFrom'), to = val('rfTo');
+    const rank = val('rfRank'), by = val('rfBy') || 'qty', top = parseInt(val('rfTop')) || 0, st = val('rfStatus');
+    const has = (...vals) => !term || vals.some(v => lc(v).includes(term));
+    let rows = [], cols = [], summary = [], groupHtml = '';
+    // الأعمدة: [العنوان، الدالة، هل تُجمع في صف الإجمالي]
 
     if (type === 'users') {
-        rows = data.filter(u => has(u.name, u.phone, u.job, u.place) && (!st || userExpState(u).key === st));
-        const all = data, cnt = k => all.filter(u => userExpState(u).key === k).length;
-        summary = [['إجمالي المستخدمين', all.length], ['فعّال', cnt('active')], ['ينتهي قريباً', cnt('soon')], ['منتهي', cnt('expired')]];
-        cols = [['الاسم', u => u.name], ['الهاتف', u => u.phone], ['الوظيفة', u => u.job], ['الموقع', u => u.place],
-            ['النوافذ المسموحة', u => ['adminUsers', 'adminBills', 'adminOrders', 'adminStore', 'adminProducts', 'adminCashier', 'adminCompany', 'adminReports'].filter(k => u[k] === 'TRUE').length + ' / 8'],
-            ['تاريخ الانتهاء', u => rDay(u.expireDate) || '-'], ['الحالة', u => userExpState(u).text]];
+        const users = RPT.loaded.users || [], bills = (RPT.loaded.bills || []).filter(b => inRange(b.BillDate, from, to));
+        const byCash = new Map();
+        bills.forEach(b => { const k = lc(b.BillCashair).trim(); (byCash.get(k) || byCash.set(k, []).get(k)).push(b); });
+        const used = new Set();
+        const mk = (u, list) => ({
+            u, name: u ? u.name : 'غير محدد', phone: u ? u.phone : '', job: u ? u.job : '', exp: u ? userExpState(u).text : '',
+            invoices: list.length, qty: list.reduce((s, b) => s + rNum(b.BillTotQNT), 0), sales: list.reduce((s, b) => s + rNum(b.BillTotalDelivery), 0),
+            paid: list.reduce((s, b) => s + rNum(b.BillAdvance), 0), bal: list.reduce((s, b) => s + rNum(b.BillBalance), 0)
+        });
+        let all = users.map(u => {
+            const list = [];
+            [lc(u.name).trim(), lc(u.phone).trim()].filter(Boolean).forEach(k => { if (byCash.has(k) && !used.has(k)) { used.add(k); list.push(...byCash.get(k)); } });
+            return mk(u, list);
+        });
+        const rest = []; byCash.forEach((l, k) => { if (!used.has(k)) rest.push(...l); });
+        if (rest.length) all.push(mk(null, rest));
+        rows = all.filter(r => has(r.name, r.phone, r.job));
+        if (rank === 'name') rows.sort((a, b) => String(a.name).localeCompare(String(b.name), 'ar'));
+        else rows.sort((a, b) => rank === 'least' ? a.sales - b.sales : b.sales - a.sales);
+        if (top > 0) rows = rows.slice(0, top);
+        const sum = k => rows.reduce((s, r) => s + r[k], 0);
+        summary = [['عدد المستخدمين', rows.length], ['الفواتير المنشأة', sum('invoices')], ['الكمية المباعة', sum('qty')],
+            ['إجمالي المبيعات', r3(sum('sales')) + ' ر.ع'], ['المدفوع', r3(sum('paid')) + ' ر.ع'], ['المتبقي', r3(sum('bal')) + ' ر.ع']];
+        cols = [['المستخدم', r => r.name], ['الهاتف', r => r.phone], ['الوظيفة', r => r.job], ['عدد الفواتير', r => r.invoices, 1], ['الكمية المباعة', r => r.qty, 1],
+            ['إجمالي المبيعات', r => r3(r.sales), 1], ['المدفوع', r => r3(r.paid), 1], ['المتبقي', r => r3(r.bal), 1],
+            ['متوسط الفاتورة', r => r.invoices ? r3(r.sales / r.invoices) : '0.000'], ['حالة الحساب', r => r.exp]];
     } else if (type === 'bills') {
-        rows = data.filter(b => has(b.BillNo, b.BillCustomer, b.BillPhone) && (!st || b.BillStatue === st) && (!from || rDay(b.BillDate) >= from) && (!to || rDay(b.BillDate) <= to));
+        let list = (RPT.loaded.bills || []).filter(b => has(b.BillNo, b.BillCustomer, b.BillPhone) && (!userTerm || lc(b.BillCashair).includes(userTerm)) &&
+            inRange(b.BillDate, from, to));
+        // تجميع حسب الحالة (قبل فلتر الحالة ليظهر التوزيع كاملاً)
+        const G = ['مدفوع كامل', 'مدفوع جزئي', 'غير مدفوع'];
+        const gr = G.map(s => { const l = list.filter(b => b.BillStatue === s); return { s, n: l.length, total: l.reduce((x, b) => x + rNum(b.BillTotalDelivery), 0), paid: l.reduce((x, b) => x + rNum(b.BillAdvance), 0), bal: l.reduce((x, b) => x + rNum(b.BillBalance), 0) }; });
+        groupHtml = '<table class="table table-sm table-bordered text-center mb-3 rpt-group"><thead><tr><th>الحالة</th><th>عدد الفواتير</th><th>إجمالي المبالغ</th><th>المدفوع</th><th>المتبقي</th></tr></thead><tbody>' +
+            gr.map(g => '<tr><td>' + rEsc(g.s) + '</td><td>' + g.n + '</td><td>' + r3(g.total) + '</td><td>' + r3(g.paid) + '</td><td>' + r3(g.bal) + '</td></tr>').join('') +
+            '</tbody><tfoot><tr><th>الإجمالي</th><th>' + gr.reduce((x, g) => x + g.n, 0) + '</th><th>' + r3(gr.reduce((x, g) => x + g.total, 0)) + '</th><th>' + r3(gr.reduce((x, g) => x + g.paid, 0)) +
+            '</th><th>' + r3(gr.reduce((x, g) => x + g.bal, 0)) + '</th></tr></tfoot></table>';
+        rows = list.filter(b => !st || b.BillStatue === st);
+        if (rank === 'most') rows.sort((a, b) => rNum(b.BillTotalDelivery) - rNum(a.BillTotalDelivery));
+        else if (rank === 'least') rows.sort((a, b) => rNum(a.BillTotalDelivery) - rNum(b.BillTotalDelivery));
+        else rows.sort((a, b) => String(b.BillNo).localeCompare(String(a.BillNo), undefined, { numeric: true }));
         const sum = k => rows.reduce((s, b) => s + rNum(b[k]), 0);
         summary = [['عدد الفواتير', rows.length], ['إجمالي المبيعات', r3(sum('BillTotalDelivery')) + ' ر.ع'], ['المدفوع', r3(sum('BillAdvance')) + ' ر.ع'],
             ['المتبقي', r3(sum('BillBalance')) + ' ر.ع'], ['الضريبة', r3(sum('BillTotVat')) + ' ر.ع'], ['التخفيضات', r3(sum('BillTotDiscount')) + ' ر.ع']];
         cols = [['رقم الفاتورة', b => b.BillNo], ['التاريخ', b => rDay(b.BillDate)], ['الزبون', b => b.BillCustomer], ['الهاتف', b => b.BillPhone],
-            ['طريقة الدفع', b => b.BillWay], ['الكمية', b => rNum(b.BillTotQNT)], ['الإجمالي', b => r3(b.BillTotalDelivery)], ['المدفوع', b => r3(b.BillAdvance)],
-            ['المتبقي', b => r3(b.BillBalance)], ['الحالة', b => b.BillStatue], ['الكاشير', b => b.BillCashair]];
-        rows.sort((a, b) => String(b.BillNo).localeCompare(String(a.BillNo), undefined, { numeric: true }));
+            ['طريقة الدفع', b => b.BillWay], ['الكمية', b => rNum(b.BillTotQNT), 1], ['الضريبة', b => r3(b.BillTotVat), 1], ['الإجمالي', b => r3(b.BillTotalDelivery), 1],
+            ['المدفوع', b => r3(b.BillAdvance), 1], ['المتبقي', b => r3(b.BillBalance), 1], ['الحالة', b => b.BillStatue], ['الكاشير', b => b.BillCashair]];
     } else if (type === 'orders') {
-        rows = data.filter(o => has(o.OrderID, o.OrderCustomer, o.OrderPhone) && (!st || o.OrderStatue === st) && (!from || rDay(o.OrderDate) >= from) && (!to || rDay(o.OrderDate) <= to));
-        const live = rows.filter(o => o.OrderStatue !== 'Cancelled');
-        const n = k => rows.filter(o => o.OrderStatue === k).length;
-        summary = [['عدد الطلبات', rows.length], ['جديد', n('Pendding')], ['مؤكد', n('Confirmed')], ['تم التوصيل', n('Delivered')], ['ملغي', n('Cancelled')],
-            ['إجمالي (بدون الملغي)', r3(live.reduce((s, o) => s + rNum(o.OrderTotalDelivery), 0)) + ' ر.ع']];
-        cols = [['رقم الطلب', o => o.OrderID], ['التاريخ', o => rDay(o.OrderDate)], ['الزبون', o => o.OrderCustomer], ['الهاتف', o => o.OrderPhone],
-            ['طريقة الدفع', o => o.OrderWay], ['الكمية', o => rNum(o.OrderTotQNT)], ['التوصيل', o => r3(o.OrderDelivery)], ['المجموع', o => r3(o.OrderTotalDelivery)],
-            ['الحالة', o => ORDER_ST[o.OrderStatue] || o.OrderStatue]];
-        rows.sort((a, b) => (parseInt(b.OrderNo) || 0) - (parseInt(a.OrderNo) || 0));
-    } else {
+        const docs = (RPT.loaded.orders || []).filter(o => inRange(o.OrderDate, from, to) &&
+            (!userTerm || lc(o.OrderCustomer).includes(userTerm) || lc(o.OrderPhone).includes(userTerm)) &&
+            (st === 'active' ? o.OrderStatue !== 'Cancelled' : (!st || o.OrderStatue === st)));
+        const prods = aggLines(docs, { name: 'OrderProducts', qty: 'OrderQNT', pxq: 'OrderPxQ', vat: 'OrderVat', amt: 'OrderAmount', sec: 'OrderSection' });
+        rows = rankRows(prods.filter(r => has(r.name)), rank || 'most', by, top);
+        const n = k => docs.filter(o => o.OrderStatue === k).length;
+        summary = [['عدد الطلبات', docs.length], ['جديد', n('Pendding')], ['مؤكد', n('Confirmed')], ['تم التوصيل', n('Delivered')], ['ملغي', n('Cancelled')],
+            ['إجمالي الطلبات', r3(docs.reduce((s, o) => s + rNum(o.OrderTotalDelivery), 0)) + ' ر.ع']];
+        cols = [['المنتج', r => r.name], ['القسم', r => r.section || '-'], ['عدد الطلبات', r => r.docs, 1], ['الكمية المطلوبة', r => r.qty, 1],
+            ['المبلغ قبل الضريبة', r => r3(r.net), 1], ['الضريبة', r => r3(r.vat), 1], ['الإجمالي', r => r3(r.total), 1]];
+    } else if (RPT.view === 'stock') {
+        const data = RPT.loaded.products || [];
         const sel = document.getElementById('rfSection');
         if (sel && sel.options.length <= 1) {
             [...new Set(data.map(p => p.ProdSection).filter(Boolean))].sort().forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
@@ -9432,15 +9535,35 @@ function renderReport() {
         const stock = rows.reduce((s, p) => s + rNum(p.ProdStock), 0);
         summary = [['عدد المنتجات', rows.length], ['إجمالي المخزون', stock], ['قيمة المخزون (بيع)', r3(rows.reduce((s, p) => s + rNum(p.ProdStock) * rNum(p.ProdPrice), 0)) + ' ر.ع'],
             ['قيمة المخزون (شراء)', r3(rows.reduce((s, p) => s + rNum(p.ProdStock) * rNum(p.ProdBuyPrice), 0)) + ' ر.ع'],
-            ['نفد المخزون', rows.filter(p => rNum(p.ProdStock) <= 0).length], ['مخزون منخفض', rows.filter(p => rNum(p.ProdStock) > 0 && rNum(p.ProdStock) <= 5).length],
-            ['إجمالي المبيعات (كمية)', rows.reduce((s, p) => s + rNum(p.ProdSpent), 0)]];
+            ['نفد المخزون', rows.filter(p => rNum(p.ProdStock) <= 0).length], ['مخزون منخفض', rows.filter(p => rNum(p.ProdStock) > 0 && rNum(p.ProdStock) <= 5).length]];
         cols = [['القسم', p => p.ProdSection], ['المورد', p => p.ProdSupplier], ['المنتج', p => p.ProdName], ['الباركود', p => p.ProdBarcode],
-            ['المخزون', p => rNum(p.ProdStock)], ['المباع', p => rNum(p.ProdSpent)], ['سعر البيع', p => r3(p.ProdPrice)], ['سعر الشراء', p => r3(p.ProdBuyPrice)],
-            ['قيمة المخزون', p => r3(rNum(p.ProdStock) * rNum(p.ProdPrice))]];
+            ['المخزون', p => rNum(p.ProdStock), 1], ['المباع', p => rNum(p.ProdSpent), 1], ['سعر البيع', p => r3(p.ProdPrice)], ['سعر الشراء', p => r3(p.ProdBuyPrice)],
+            ['قيمة المخزون', p => r3(rNum(p.ProdStock) * rNum(p.ProdPrice)), 1]];
+    } else {
+        // أكثر/أقل المنتجات مبيعاً من الفواتير
+        const docs = (RPT.loaded.bills || []).filter(b => inRange(b.BillDate, from, to) && (!userTerm || lc(b.BillCashair).includes(userTerm)));
+        const prods = aggLines(docs, { name: 'BillProducts', qty: 'BillQNT', pxq: 'BillPxQ', vat: 'BillVat', amt: 'BillAmount', sec: 'BillSection' });
+        const info = {}; (RPT.loaded.products || []).forEach(p => { info[lc(p.ProdName)] = p; });
+        prods.forEach(r => { const p = info[lc(r.name)]; r.stock = p ? rNum(p.ProdStock) : ''; if (p && !r.section) r.section = p.ProdSection || ''; });
+        if (document.getElementById('rfZero') && document.getElementById('rfZero').checked) {
+            const seen = new Set(prods.map(r => lc(r.name)));
+            (RPT.loaded.products || []).forEach(p => { if (!seen.has(lc(p.ProdName))) prods.push({ name: p.ProdName, section: p.ProdSection || '', docs: 0, qty: 0, net: 0, vat: 0, total: 0, stock: rNum(p.ProdStock) }); });
+        }
+        const filt = prods.filter(r => has(r.name) || (term && (info[lc(r.name)] && lc(info[lc(r.name)].ProdBarcode).includes(term))));
+        const allTotal = filt.reduce((s, r) => s + r.total, 0);
+        rows = rankRows(filt, rank || 'most', by, top);
+        const sum = k => rows.reduce((s, r) => s + r[k], 0);
+        summary = [['عدد المنتجات', rows.length], ['الكمية المباعة', sum('qty')], ['المبلغ قبل الضريبة', r3(sum('net')) + ' ر.ع'], ['الضريبة', r3(sum('vat')) + ' ر.ع'],
+            ['إجمالي المبيعات', r3(sum('total')) + ' ر.ع'], ['عدد الفواتير المشمولة', docs.length]];
+        cols = [['المنتج', r => r.name], ['القسم', r => r.section || '-'], ['عدد الفواتير', r => r.docs, 1], ['الكمية المباعة', r => r.qty, 1],
+            ['المبلغ قبل الضريبة', r => r3(r.net), 1], ['الضريبة', r => r3(r.vat), 1], ['الإجمالي', r => r3(r.total), 1],
+            ['النسبة', r => allTotal ? (r.total / allTotal * 100).toFixed(1) + '%' : '0%'], ['المخزون الحالي', r => r.stock]];
     }
-    RPT.rows = rows; RPT.cols = cols; RPT.summary = summary;
+    RPT.rows = rows; RPT.cols = cols; RPT.summary = summary; RPT.groupHtml = groupHtml;
+    RPT.totals = cols.some(c => c[2]) && rows.length ? cols.map((c, i) => i === 0 ? 'الإجمالي' : (c[2] ? (/\./.test(String(c[1](rows[0]))) ? r3(rows.reduce((s, r) => s + rNum(c[1](r)), 0)) : rows.reduce((s, r) => s + rNum(c[1](r)), 0)) : '')) : null;
 
     document.getElementById('rptSummary').innerHTML = summary.map(s => '<div class="rpt-card"><small>' + rEsc(s[0]) + '</small><b>' + rEsc(s[1]) + '</b></div>').join('');
+    document.getElementById('rptGroup').innerHTML = groupHtml;
     document.getElementById('rptCount').textContent = 'عدد السجلات: ' + rows.length;
     document.querySelector('#rptTable thead').innerHTML = '<tr><th>#</th>' + cols.map(c => '<th>' + rEsc(c[0]) + '</th>').join('') + '</tr>';
     const MAX = 1000;
@@ -9448,6 +9571,7 @@ function renderReport() {
         ? rows.slice(0, MAX).map((r, i) => '<tr><td>' + (i + 1) + '</td>' + cols.map(c => '<td>' + rEsc(c[1](r)) + '</td>').join('') + '</tr>').join('') +
           (rows.length > MAX ? '<tr><td colspan="' + (cols.length + 1) + '" class="text-center text-muted">يُعرض أول ' + MAX + ' سجل — استخدم التصدير للقائمة الكاملة</td></tr>' : '')
         : '<tr><td colspan="' + (cols.length + 1) + '" class="text-center text-muted p-4">لا توجد بيانات</td></tr>';
+    document.querySelector('#rptTable tfoot').innerHTML = RPT.totals ? '<tr class="rpt-total"><td></td>' + RPT.totals.map(v => '<td>' + rEsc(v) + '</td>').join('') + '</tr>' : '';
 }
 
 function rptTitle() { return 'تقرير ' + (RPT_TYPES.find(t => t.id === RPT.type) || {}).title; }
@@ -9457,6 +9581,7 @@ function exportReport() {
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     const lines = [['#'].concat(RPT.cols.map(c => c[0])).map(q).join(',')];
     RPT.rows.forEach((r, i) => lines.push([i + 1].concat(RPT.cols.map(c => c[1](r))).map(q).join(',')));
+    if (RPT.totals) lines.push([''].concat(RPT.totals).map(q).join(','));
     const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -9477,7 +9602,7 @@ function printReport() {
         '.s{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.c{border:1px solid #ccd;border-radius:8px;padding:6px 12px;min-width:120px}.c small{display:block;color:#666;font-size:11px}' +
         'table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #bbb;padding:4px 6px;text-align:center}th{background:#1e2a5a;color:#fff}tr:nth-child(even){background:#f5f6fa}' +
         '</style></head><body><h2>' + rEsc(rptTitle()) + '</h2><div class="d">' + rToday() + ' — عدد السجلات: ' + RPT.rows.length + '</div><div class="s">' + sum +
-        '</div><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table><script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>');
+        '</div>' + (RPT.groupHtml || '') + '<table><thead>' + head + '</thead><tbody>' + body + '</tbody>' + (RPT.totals ? '<tfoot><tr><td></td>' + RPT.totals.map(v => '<th>' + rEsc(v) + '</th>').join('') + '</tr></tfoot>' : '') + '</table><script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>');
     w.document.close();
 }
 
@@ -9517,13 +9642,7 @@ function printReport() {
 })();
 
 </script>
-        <!-- ============ شريط تثبيت التطبيق ============ -->
-<div id="installBar">
-  <span class="install-text" id="installText"></span>
-  <button class="install-btn" id="installBtn">تثبيت التطبيق📲</button>
-</div>
 <script>
-window.I18N_CONFIG={roots:['#splashScreen','#loginScreen','#welcomeScreen']};
 /* ترجمة عربي/إنجليزي خفيفة: تترجم نصوص العناصر المحددة وتراقب المحتوى الديناميكي */
 (function () {
   'use strict';
@@ -9557,6 +9676,8 @@ window.I18N_CONFIG={roots:['#splashScreen','#loginScreen','#welcomeScreen']};
     'عرض المزيد': 'Show more', '🛒 سلة المشتريات': '🛒 Shopping cart', 'سلة المشتريات': 'Shopping cart',
     'تعذر تحميل البيانات': 'Could not load data',
     '💬 واتساب': '💬 WhatsApp',
+    'كل الأقسام': 'All categories', 'الأقسام': 'Categories', 'المفضلة': 'Favorites', 'منطقة التوصيل': 'Delivery region', '🚚 منطقة التوصيل': '🚚 Delivery region',
+    '🏪 استلام من المتجر (مجاناً)': '🏪 Store pickup (free)', 'التوصيل': 'Delivery', 'مجاني': 'Free', '🎉 توصيل مجاني لطلبك!': '🎉 Your order gets free delivery!',
     'الكل': 'All', 'نفدت الكمية': 'Out of stock', 'أضف إلى السلة': 'Add to cart', 'زيادة': 'Increase',
     'لا توجد منتجات متاحة حالياً': 'No products available right now',
     'عد لاحقاً أو حدّث الصفحة': 'Come back later or refresh the page',
@@ -9585,6 +9706,10 @@ window.I18N_CONFIG={roots:['#splashScreen','#loginScreen','#welcomeScreen']};
   };
   const P = [
     [/^(\d+) منتج$/, '$1 products'],
+    [/^🚚 توصيل مجاني للطلبات فوق (.*?) — أضف (.*?) للتوصيل المجاني$/, '🚚 Free delivery over $1 — add $2 for free delivery'],
+    [/^🚚 توصيل مجاني للطلبات فوق (.*)$/, '🚚 Free delivery on orders over $1'],
+    [/^أضف (.*) للحصول على توصيل مجاني$/, 'Add $1 to get free delivery'],
+    [/^✅ توصيل مجاني \(الطلب فوق (.*)\)$/, '✅ Free delivery (order over $1)'],
     [/^المنتجات \((\d+)\)$/, 'Products ($1)'],
     [/^مرحباً (.*)$/, 'Welcome $1'],
     [/^الحد الأقصى المتوفر (\d+)$/, 'Maximum available: $1'],
@@ -9593,6 +9718,79 @@ window.I18N_CONFIG={roots:['#splashScreen','#loginScreen','#welcomeScreen']};
     [/^🏦 تحويل ب.*$/, '🏦 Bank transfer'],
     [/^خطأ في الاتصال: (.*)$/, 'Connection error: $1']
   ];
+  const D2 = {
+'آجل':'Credit','آخر إضافة':'Last added','آخر حفظ:':'Last save:','آخر فاتورة':'Last invoice','أحمد محمد':'Ahmed Mohammed','أخرى':'Other','أضف':'Add',
+'أضف زبوناً جديداً':'Add a new customer','أضف منتجات أولاً':'Add products first','أو':'or','أو على':'or on','أول':'First','أيام':'days',
+'إجراء':'Action','إجراء غير معروف:':'Unknown action:','إجمالي السعر':'Total price','إجمالي السعر:':'Total price:','إجمالي الضريبة':'Total VAT','إجمالي الضريبة:':'Total VAT:',
+'إجمالي الطلبات':'Total orders','إجمالي الطلبات:':'Total orders:','إجمالي الفواتير:':'Total invoices:','إجمالي القيمة:':'Total value:','إجمالي المبالغ':'Total amounts',
+'إجمالي المبيعات':'Total sales','إجمالي المخزون':'Total stock','إجمالي المخزون:':'Total stock:','إجمالي المستخدمين:':'Total users:','إجمالي المشتريات:':'Total purchases:',
+'إجمالي المضاف:':'Total added:','إجمالي المنتجات:':'Total products:','إدارة الطلبات':'Orders Management','إدارة الفواتير':'Invoices Management','إدارة المستخدمين':'Users Management',
+'إدارة المنتجات':'Products Management','إدارة النقود':'Cash Management','إربط':'Link','إضافة':'Add','إضافة زبون':'Add customer','إضافة منتج':'Add product',
+'إظهار غير المباعة':'Show unsold','إعادة':'Reset','إفتح':'Open','إلغاء':'Cancel','إلغاء التعديل':'Cancel edit','إلى تاريخ':'To date','إنشاء باركود تلقائي':'Auto-generate barcode',
+'إنقاص':'Decrease','إيقاف الحفظ في المجلد':'Stop saving to folder','ابحث عن منتج أو باركود':'Search product or barcode','ابحث عن موقع':'Search location','اتصال':'Call',
+'اختر الزبون':'Select customer','اختر المنتج':'Select product','اختيار':'Select','اربط الدرج أولاً':'Link the cash drawer first','استخدم':'Use','استخدم التصدير للقائمة الكاملة':'use export for the full list',
+'استعادة':'Restore','استلام من المتجر':'Store pickup','اسم أو هاتف':'Name or phone','اسم الزبون':'Customer name','اسم الزبون مطلوب':'Customer name is required','اسم الشركة':'Company name',
+'اسم المستخدم':'Username','اسم المستخدم مطلوب':'Username is required','اسم المنتج':'Product name','اسمح بالنوافذ المنبثقة للطباعة':'Allow pop-ups to print','اضغط':'Press',
+'الأحدث':'Newest','الأعلى مبلغاً':'Highest amount','الأقل':'Least','الأقل مبلغاً':'Lowest amount','الأقل مبيعاً':'Lowest selling','الأكثر':'Most','الأكثر مبيعاً':'Best selling',
+'الإجراءات':'Actions','الإجمالي النهائي':'Final total','الإجمالي:':'Total:','الاجمالي':'Total','الاسم:':'Name:','الباركود':'Barcode','الباركود:':'Barcode:','الباقي':'Remaining','الباقي:':'Remaining:',
+'البيع':'Sale','التاريخ':'Date','التاريخ والوقت':'Date & time','التخفيض':'Discount','التخفيضات':'Discounts','الترتيب':'Sort','التقارير':'Reports',
+'الجهاز لا يدعم ربط مجلد':'This device does not support folder linking','الحالة':'Status','الحد الأقصى المتوفر':'Maximum available',
+'الحفظ التلقائي الداخلي مفعّل، ويمكنك تنزيل نسخة احتياطية من القائمة':'Internal auto-save is on; you can download a backup from the menu',
+'الدفع عند الاستلام':'Cash on delivery','الرئيسية':'Home','الرقم الضريبي:':'Tax number:','الرقم المدني:':'Civil ID:','الزبون':'Customer','الزبون:':'Customer:','السعر':'Price',
+'السكن':'Residence','السلعة':'Item','السوبر':'Super','السوبر ماركت':'Supermarket','الصور':'Images','الضريبة:':'VAT:','الطلب فوق':'order over','العدد':'Count','العميل':'Client','العنوان':'Address',
+'الفئة':'Category','الفئة البرونزية':'Bronze tier','الفئة الذهبية':'Gold tier','الفئة الفضية':'Silver tier','الفئة الماسية':'Diamond tier','الفواتير المنشأة':'Invoices created','القسم':'Section',
+'الكاشير:':'Cashier:','الكمية':'Quantity','الكمية المباعة':'Quantity sold','الكمية المطلوبة':'Quantity ordered','الكمية:':'Quantity:','المباع':'Sold','المبلغ قبل الضريبة':'Amount before VAT',
+'المبيعات':'Sales','المتاح':'Available','المتاح من':'Available from','المتبقي':'Balance','المتصفح لا يدعم الربط':'This browser does not support linking','المجلد:':'Folder:','المجموع':'Subtotal',
+'المجموع الكلي':'Grand total','المجموع الكلي:':'Grand total:','المخزون':'Stock','المخزون الحالي':'Current stock','المدفوع':'Paid','المدير':'Manager','المستخدم غير موجود':'User not found',
+'المعرض':'Showcase','المعيار':'Criterion','الملفات الموجودة فيه لا تُحذف':'Files inside it are not deleted','المنتج':'Product','المورد':'Supplier','الموقع':'Location','الموقع الحالي':'Current location',
+'الموقع:':'Location:','النسبة':'Percentage','النهائي:':'Final:','الهاتف':'Phone','الهاتف:':'Phone:','الوظيفة':'Job','الوظيفة:':'Job:','امسح الباركود أو اختر من القائمة':'Scan the barcode or choose from the list',
+'انتهت الفترة التجريبية':'The trial period has ended','انتهت الفترة التجريبية ، لتفعيل البرنامج الرجاء التواصل على الرقم':'The trial period has ended. To activate the program please contact',
+'انستجرام الشركة':'Company Instagram','ايميل الشركة':'Company email','باركود':'Barcode','بحث باسم المستخدم':'Search by username','بحث باسم المنتج':'Search by product name',
+'بحث بالاسم أو رقم الهاتف':'Search by name or phone number','بحث بالباركود أو اسم المنتج':'Search by barcode or product name','بحث بالباركود أو الاسم':'Search by barcode or name',
+'بحث برقم الطلب أو رقم الهاتف':'Search by order or phone number','بحث برقم الفاتورة أو الهاتف':'Search by invoice number or phone','بدون انتهاء':'No expiry','بطاقة موظف':'Employee card',
+'بعد التخفيض:':'After discount:','بيانات الشركة':'Company data','بيانات غير صحيحة':'Invalid credentials','بيع':'Sell','تاريخ الانتهاء':'Expiry date','تبديل الكاميرا':'Switch camera','تحديث':'Refresh',
+'تحويل بنكي':'Bank transfer','تصدير':'Export','تصفية':'Filter','تعذر إنشاء رمز':'Could not generate code','تعذر الحفظ':'Could not save','تعذر الربط:':'Could not link:','تعذر تحميل المنتجات':'Could not load products',
+'تعذر ربط المجلد:':'Could not link folder:','تعذر فتح الدرج:':'Could not open drawer:','تفعيل المجلد:':'Activating folder:','تقرير':'Report','تلقائي':'Automatic','تم إضافة المستخدم بنجاح':'User added successfully',
+'تم إنشاء حسابك':'Your account has been created','تم تحديث المستخدم بنجاح':'User updated successfully','تم تحميل':'Loaded','تم حذف المستخدم':'User deleted','تم حفظ الفاتورة':'Invoice saved',
+'تم ربط المجلد، وسيُحفظ كل تغيير تلقائياً':'Folder linked; every change will be saved automatically','تم ربط درج النقود':'Cash drawer linked','تمت إضافة الزبون':'Customer added',
+'تمت الاستعادة بنجاح، سيتم إعادة تحميل الصفحة':'Restore completed; the page will reload','توصيل إلى':'Delivery to','توصيل مجاني':'Free delivery','توصيل مجاني لطلبك!':'Your order gets free delivery!',
+'توصيل مجاني للطلبات فوق':'Free delivery on orders over','جار التحقق':'Verifying','جار التحقق وجلب البيانات':'Verifying and loading data','جار التحميل':'Loading','جار المعالجة':'Processing',
+'جار تحميل المنتجات':'Loading products','جاري التحقق':'Verifying','جاري التحميل':'Loading','جاري المعالجة':'Processing','جاري تحميل العملاء':'Loading customers','جاري تعديل المستخدم':'Editing user',
+'جاري تعديل:':'Editing:','جاري معالجة البيانات':'Processing data','جميع الأقسام':'All sections','جميع الحالات':'All statuses','جميع الموردين':'All suppliers','جميع الوظائف':'All jobs',
+'حالة الحساب':'Account status','حدد':'Select','حدد الزبون للفاتورة غير المدفوعة بالكامل':'Select the customer for a not fully paid invoice','حدّد البحث':'Refine your search','حساب تلقائي':'Auto-calculated',
+'حسب الكمية':'By quantity','حسب المبلغ':'By amount','حفظ':'Save','حفظ تلقائي داخلي':'Internal auto-save','خروج':'Exit','خطأ في':'Error in','خطأ في الإضافة':'Error adding','خطأ في الاتصال:':'Connection error:',
+'خطأ في التحديث':'Error updating','خطأ في جلب المستخدمين':'Error loading users','خطأ في جلب المنتجات':'Error loading products','خطأ في سكربت المستخدمين':'Users script error','خطأ في سكربت المنتجات':'Products script error',
+'خطأ:':'Error:','دفع كامل':'Full payment','رابط أو اسم الحساب':'Link or account name','رابط الصفحة':'Page link','رابط الموقع':'Location link','رابط سكربت المنتجات غير موجود':'Products script URL not found',
+'ربط مجلد التخزين':'Link storage folder','رقم الطلب':'Order No.','رقم الفاتورة':'Invoice No.','رقم المدني':'Civil ID','رقم المنزل، أقرب معلم، أي ملاحظة':'House number, nearest landmark, any note','رقم الهاتف مطلوب':'Phone number is required',
+'رقم الواتساب':'WhatsApp number','رقم سجل الشركة':'Company registration no.','رقم:':'No.:','رمز البريد':'Postal code','زبون':'Customer','زبون جديد':'New customer','زبون نقدي':'Cash customer','سجل':'Record',
+'سعر البيع':'Selling price','سعر الشراء':'Purchase price','سناب شات الشركة':'Company Snapchat','سيتم استبدال كل البيانات الحالية بالنسخة الاحتياطية':'All current data will be replaced by the backup','شراء':'Purchase',
+'شركة السوبر ماركت':'Supermarket Company','شيك':'Cheque','صندوق البريد':'P.O. Box','ضع الباركود في وسط الإطار':'Place the barcode in the middle of the frame','طباعة':'Print','طباعة الباركود':'Print barcode',
+'طباعة الجدول':'Print table','طباعة باركود المنتجات المفلترة':'Print barcodes of filtered products','عامل':'Worker','عدا الملغي':'Except cancelled','عدد السجلات:':'Records:','عدد الطلبات':'Number of orders',
+'عدد الطلبات:':'Number of orders:','عدد الفواتير':'Number of invoices','عدد الفواتير المشمولة':'Invoices included','عدد الفواتير:':'Number of invoices:','عدد المستخدمين':'Number of users','عدد المستخدمين:':'Number of users:',
+'عدد المشتريات:':'Purchases count:','عدد المنتجات':'Number of products','عدد المنتجات:':'Number of products:','عدد الوظائف:':'Jobs count:','عددالشراء':'Purchases','عرض':'Display','عرض أول':'Showing first','عرض طلباتي':'View my orders',
+'غير محدد':'Unspecified','غير مدفوع':'Unpaid','فترة تجريبية':'Trial period','فشل تحميل المنتجات:':'Failed to load products:','فشل حفظ الفاتورة':'Failed to save invoice','فشلت الاستعادة:':'Restore failed:','فعّال':'Active',
+'في الكمبيوتر':'on the computer','فيزا':'Visa','فيسبوك الشركة':'Company Facebook','قيمة التخفيض':'Discount amount','قيمة الضريبة':'VAT amount','قيمة المخزون':'Stock value','كاش':'Cash','لا توجد بيانات':'No data',
+'لا توجد بيانات للتصدير':'No data to export','لا توجد بيانات للطباعة':'No data to print','لا توجد فواتير سابقة':'No previous invoices','لا توجد مستخدمين مطابقين للبحث':'No users match the search','لا توجد منتجات':'No products',
+'لا توجد منتجات للمعاينة':'No products to preview','لا توجد نتائج':'No results','لا يوجد زبائن':'No customers','للإغلاق':'to close','للتوصيل المجاني':'for free delivery','للحصول على توصيل مجاني':'to get free delivery',
+'لوجو الشركة':'Company logo','ليس لديك صلاحية لإضافة مستخدمين':'You do not have permission to add users','ليس لديك صلاحية لعرض أي تقرير':'You do not have permission to view any report','ليس لديك صلاحية لعرض المستخدمين':'You do not have permission to view users',
+'ماركت':'Market','مبلغ التوصيل':'Delivery amount','مبلغ الشراء':'Purchase amount','متابعة؟':'Continue?','متوسط الفاتورة':'Average invoice','متوفر':'In stock','مجاناً':'Free','محاسب':'Accountant','مخزون منخفض':'Low stock',
+'مدخل بيانات':'Data entry','مدفوع جزئي':'Partially paid','مدفوع كامل':'Fully paid','مرحباً':'Welcome','مسح':'Clear','مسح الباركود':'Scan barcode','مسح الباركود بالكاميرا':'Scan barcode with camera','معاينة':'Preview',
+'مفعّل':'Enabled','مكبر':'Zoomed','ملاحظات':'Notes','من':'From','من تاريخ':'From date','منتج':'Product','منتج في':'products in','منتهي':'Expired','منخفض':'Low','مورد':'Supplier','موظف':'Employee',
+'موقع الزبون':'Customer location','موقع الشركة':'Company location','نسبة التخفيض':'Discount %','نسبة الضريبة':'VAT %','نسخ احتياطي':'Backup','نظام إدارة السوبر ماركت':'Supermarket Management System','نفد':'Out of stock',
+'نفد المخزون':'Out of stock','نفدت الكمية:':'Out of stock:','نوع التقرير':'Report type','هاتف الزبون':'Customer phone','هاتف الزبون مطلوب':'Customer phone is required','هاتف الشركة':'Company phone',
+'هذا المتصفح':'this browser','هل أنت متأكد من حذف هذا المستخدم؟':'Are you sure you want to delete this user?','هل تريد تصفية الفاتورة الحالية؟':'Do you want to clear the current invoice?','هو':'is',
+'واتساب':'WhatsApp','واتساب الشركة':'Company WhatsApp','واتساب:':'WhatsApp:','يعمل على':'works on','ينتهي قريباً':'Expires soon','يُعرض أول':'Showing first',
+'ر.س':'OMR','هل أنت متأكد من الحذف؟':'Are you sure you want to delete?','تأكيد الحذف':'Confirm deletion','نعم، احذف':'Yes, delete','شطب':'Write off','إضافة او شطب من المخزون':'Add or write off stock',
+'إدارة المناطق':'Regions Management','إدارة المناطق والتوصيل':'Regions & Delivery Management','إضافة منطقة':'Add region','اسم المنطقة':'Region name','المسافة (كم)':'Distance (km)','حفظ بيانات الشركة':'Save company data',
+'ختم الشركة (STAMP)':'Company stamp (STAMP)','سقف مبلغ التوصيل (ر.ع)':'Delivery ceiling amount (OMR)','الحد الأقصى لمبلغ التوصيل المسموح به':'Maximum allowed delivery amount','نوع العملية':'Operation type','رقم العملية':'Operation No.',
+'السعر (البيع)':'Price (selling)','السعر (للإضافة فقط)':'Price (add only)','الإجمالي (مع الضريبة)':'Total (incl. VAT)','المجموع+الضريبة:':'Subtotal + VAT:','اضغط ESC أو على × للإغلاق':'Press ESC or × to close',
+'ضريبة':'VAT','حذف':'Delete','تعديل':'Edit','المنتجات':'Products','الفواتير':'Invoices','الطلبات':'Orders','المستخدمين':'Users','الكاشير':'Cashier','الشركة':'Company','المتجر':'Store'
+};
+  for (const k in D2) if (!(k in D)) D[k] = D2[k];
+  Object.assign(D, {'مطابقة للبحث':'matching the search','لا توجد فواتير':'No invoices','جاري الاتصال':'Connecting','جاري تحميل البيانات':'Loading data','ابحث عن':'Search for','عن':'for','الصورة':'image','صورة':'image','آخر حفظ':'Last save'});
+  const AR = '\\u0600-\\u06FF';
+  const PH = new RegExp('(?<![' + AR + '])(' + Object.keys(D).filter(k => /[\u0600-\u06FF]/.test(k) && k.length >= 2).sort((a, b) => b.length - a.length)
+    .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![' + AR + '])', 'g');
   const ATTRS = ['placeholder', 'aria-label', 'title'];
   const cfg = window.I18N_CONFIG || {};
   let lang = 'ar';
@@ -9604,6 +9802,7 @@ window.I18N_CONFIG={roots:['#splashScreen','#loginScreen','#welcomeScreen']};
     if (!k) return null;
     let r = D[k];
     if (r === undefined) for (const [re, rep] of P) if (re.test(k)) { r = k.replace(re, rep); break; }
+    if (r === undefined && /[\u0600-\u06FF]/.test(k)) { const q = k.replace(PH, m => D[m]); if (q !== k) r = q; }
     if (r === undefined) r = k;
     if (r.indexOf('ر.ع') >= 0) r = r.replace(/ر\.ع/g, 'OMR');
     if (r === k) return null;
@@ -9676,22 +9875,28 @@ window.I18N_CONFIG={roots:['#splashScreen','#loginScreen','#welcomeScreen']};
   }
   const mo = new MutationObserver(muts => {
     for (const m of muts) {
-      if (m.type === 'characterData') { if (inScope(m.target)) doText(m.target); }
+      if (m.type === 'attributes') { if (m.target.nodeType === 1) doAttrs(m.target); }
+      else if (m.type === 'characterData') { if (inScope(m.target)) doText(m.target); }
       else m.addedNodes.forEach(n => { if (inScope(n)) walk(n); });
     }
   });
   function init() {
     document.querySelectorAll('.lang-toggle').forEach(b => { b.setAttribute('data-noi18n', ''); b.type = 'button'; b.onclick = () => setLang(lang === 'ar' ? 'en' : 'ar'); });
-    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
     setLang(lang);
   }
+  ['alert', 'confirm', 'prompt'].forEach(n => { const o = window[n]; window[n] = function (m, ...a) { try { if (lang === 'en' && typeof m === 'string') m = m.split('\n').map(x => tr(x) || x).join('\n'); } catch (e) {} return o.call(window, m, ...a); }; });
   window.I18N = { setLang, get lang() { return lang; }, tr };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
-
-
-
+</script>
+        <!-- ============ شريط تثبيت التطبيق ============ -->
+<div id="installBar">
+  <span class="install-text" id="installText"></span>
+  <button class="install-btn" id="installBtn">تثبيت التطبيق📲</button>
+</div>
+<script>
 /* ============================================================
    تثبيت التطبيق (PWA)
    ============================================================ */
