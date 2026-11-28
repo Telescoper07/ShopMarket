@@ -90,7 +90,7 @@
         #loginScreen {
             display: none;
             position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(135deg, #1e2a5a 0%, #2a3a7a 100%);
+             background: #418fe7;
             z-index: 9998;
             justify-content: center; align-items: center;
             padding: 20px;
@@ -108,7 +108,7 @@
             width: clamp(80px, 15vw, 120px);
             height: clamp(80px, 15vw, 120px);
             border-radius: 50%;
-            background: #1e2a5a;
+            background: #418fe7;
             display: flex; justify-content: center; align-items: center;
             margin: 0 auto 20px;
             overflow: hidden; padding: 15px;
@@ -161,7 +161,7 @@
         #welcomeScreen {
             display: none;
             position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(160deg, #06142e 0%, #0a1f44 55%, #0d2a5c 100%);
+            background:#5d91eb;
             z-index: 9997;
             padding: 20px; overflow-y: auto;
         }
@@ -178,16 +178,16 @@
             box-shadow: 0 0 40px rgba(255,255,255,0.15);
         }
         .welcome-logo img { width: 100%; height: 100%; object-fit: contain; }
-        .welcome-company { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: bold; margin-bottom: 5px; }
-        .welcome-user { font-size: clamp(1rem, 2vw, 1.3rem); opacity: 0.9; }
-        .welcome-user i { margin-left: 8px; }
+        .welcome-company { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: bold; margin-bottom: 5px;color: #0f2027;}
+        .welcome-user { font-size: clamp(1rem, 2vw, 1.3rem); opacity: 0.9; color: #0f2027}
+        .welcome-user i { margin-left: 8px; color: #0f2027}
         .welcome-subtitle { font-size: clamp(0.8rem, 1.5vw, 1rem); opacity: 0.7; margin-top: 5px; }
         .welcome-grid {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 15px;
-            margin-top: 20px;
+            margin-top: 5px;
             max-width: 800px;
             margin-left: auto;
             margin-right: auto;
@@ -197,7 +197,7 @@
             max-width: calc(25% - 15px);
             min-width: 140px;
             box-sizing: border-box;
-            background: rgba(255,255,255,0.1);
+            background:rgb(6, 31, 99);
             backdrop-filter: blur(10px);
             border-radius: 16px;
             padding: 20px 15px;
@@ -218,8 +218,8 @@
         .welcome-card-icon { font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 10px; display: block; }
         .welcome-card-title { font-size: clamp(0.9rem, 1.5vw, 1.1rem); font-weight: 600; }
         .welcome-logout {
-            margin-top: 25px;
-            background: rgba(255,255,255,0.1);
+            margin-top:5px;
+            background:rgb(6, 31, 99);
             border: 1px solid rgba(255,255,255,0.2);
             color: white;
             padding: 10px 25px;
@@ -717,8 +717,10 @@
 .lang-toggle{background:rgba(30,42,90,.9);color:#fff;border:none;border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;z-index:5}
 #loginScreen .lang-toggle,#welcomeScreen .lang-toggle{position:absolute;top:14px;inset-inline-end:14px}
 .login-card{position:relative}
-#welcomeScreen .lang-toggle{background:rgba(255,255,255,.2);position:fixed}
-#welcomeScreen .welcome-sep{height:1px;max-width:800px;margin:7px auto 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}#welcomeScreen .welcome-grid2{margin-top:8px}#welcomeScreen .welcome-grid2:empty,#welcomeScreen .welcome-sep.hide{display:none}
+#welcomeScreen .lang-toggle{background:#5d91eb ;position:fixed}
+#welcomeScreen .welcome-sep{height:1px;max-width:800px;margin:7px auto 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+html,body{background:#5d91eb !important}#mainApp{min-height:100vh}
+#welcomeScreen .welcome-grid2{margin-top:8px}#welcomeScreen .welcome-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:620px}#welcomeScreen .welcome-grid .welcome-card{flex:none;max-width:none;min-width:0;width:auto}#welcomeScreen .welcome-grid2 .welcome-card{grid-column:2}@media(max-width:768px){#welcomeScreen .welcome-grid{grid-template-columns:repeat(2,1fr);gap:12px;max-width:420px;padding:0 12px}#welcomeScreen .welcome-grid2 .welcome-card{grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}#welcomeScreen .welcome-sep{max-width:396px}}#welcomeScreen .welcome-grid2:empty,#welcomeScreen .welcome-sep.hide{display:none}
 /* ===== زر تثبيت التطبيق (أسفل النافذة) ===== */
 #installBar {
   display: none;
@@ -1239,8 +1241,8 @@ body.has-install-bar { padding-bottom: 80px; }
                 const rec = {
                     ComputerUserID: newId(), ComputerUserName: phone, ComputerUserPhone: phone, ComputerUserPass: pass,
                     ComputerUserLocation: '', ComputerUserJob: 'User',
-                    ComputerUserWind: 'FALSE', ComputerUserInvoiceWind: 'TRUE', ComputerUserOrderWind: 'FALSE',
-                    ComputerUserStoreWind: 'FALSE', ComputerUserProdWind: 'TRUE', ComputerUserCashirWind: 'TRUE',
+                    ComputerUserWind: 'FALSE', ComputerUserInvoiceWind: 'TRUE', ComputerUserOrderWind: 'TRUE',
+                    ComputerUserStoreWind: 'TRUE', ComputerUserProdWind: 'TRUE', ComputerUserCashirWind: 'TRUE',
                     ComputerUserCopanyWind: 'TRUE', ComputerUserReportWind: 'TRUE', ComputerUserExpaireDate: dstr(exp)
                 };
                 await dbPut('computerusers', rec);
@@ -1539,6 +1541,7 @@ body.has-install-bar { padding-bottom: 80px; }
     async function connectFolder() {
         if (!FOLDER_SUPPORTED) throw new Error('unsupported');
         const dir = await window.showDirectoryPicker({ id: 'supermarket-data', mode: 'readwrite' });
+        try { localStorage.removeItem('lb_folder_declined'); } catch (e) {}
         if (!(await perm(dir, true))) throw new Error('لم يتم منح إذن الكتابة في المجلد');
         sync.handle = dir; sync.granted = true;
         await saveHandle(dir);
@@ -1563,6 +1566,32 @@ body.has-install-bar { padding-bottom: 80px; }
         emit();
         return { reload };
     }
+
+ async function wipeAll() {
+        sync.importing = true;
+        try {
+            for (const n of SYNC_STORES) await tx(n, 'readwrite', st => st.clear());
+            try { localStorage.removeItem('lb_saved_at'); } catch (e) {}
+        } finally { sync.importing = false; }
+        await saveNow();   // يكتب ملفاً فارغاً في OPFS وفي المجلد المرتبط
+    }
+    // يُستدعى عند نقرة المستخدم: أول مرة يفتح نافذة اختيار المجلد، وبعدها يعيد منح الإذن تلقائياً
+    async function ensureFolder() {
+        const r = { reload: false };
+        if (!FOLDER_SUPPORTED) return r;
+        try {
+            if (!sync.handle) {
+                if (localStorage.getItem('lb_folder_declined') === '1') return r;
+                try { return await connectFolder(); }
+                catch (e) { if (e && e.name === 'AbortError') { try { localStorage.setItem('lb_folder_declined', '1'); } catch (x) {} } }
+            } else if (!sync.granted) {
+                return await grantFolder();
+            }
+        } catch (e) { /* تجاهل */ }
+        return r;
+    }
+
+
     async function disconnectFolder() {
         sync.handle = null; sync.granted = false;
         await saveHandle(null);
@@ -1588,7 +1617,7 @@ body.has-install-bar { padding-bottom: 80px; }
 
     window.LocalDB = {
         exportAll, importAll, getAll: dbGetAll, put: dbPut, clear: dbClear,
-        folder: { status: syncStatus, connect: connectFolder, grant: grantFolder, disconnect: disconnectFolder, saveNow, init: initSync, onChange: f => sync.listeners.push(f) }
+        wipeAll, folder: { ensure: ensureFolder, status: syncStatus, connect: connectFolder, grant: grantFolder, disconnect: disconnectFolder, saveNow, init: initSync, onChange: f => sync.listeners.push(f) }
     };
 
     // ---------------------------------------------------------------
@@ -1705,10 +1734,8 @@ body.has-install-bar { padding-bottom: 80px; }
                 </div>
                 <div class="welcome-company">شركة السوبر ماركت</div>
                 <div class="welcome-user"><i class="fas fa-user-circle"></i> <span id="welcomeUserName">المستخدم</span></div>
-                <div class="welcome-subtitle">مرحباً بك في نظام الإدارة المتكامل</div>
             </div>
             <div class="welcome-grid" id="welcomeGrid"></div>
-            <div class="welcome-sep" id="welcomeSep"></div>
             <div class="welcome-grid welcome-grid2" id="welcomeGrid2"></div>
             <div style="text-align: center; margin-top: 25px;">
                 <button class="welcome-logout" id="welcomeLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج</button>
@@ -2769,7 +2796,7 @@ body.has-install-bar { padding-bottom: 80px; }
         // ===== مستخدمو النظام: جدول ComputerUser في جوجل شيت =====
         // ضع هنا رابط الـ Web app بعد نشر ملف ComputerUser.gs (ينتهي بـ /exec).
         // إذا تُرك فارغاً يعمل التخزين محلياً على هذا المتصفح فقط.
-       const COMPUTER_USER_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxMjx37fegTU6S4XEm-0byACKAH8pV7paVt2tm09DJiOR6fARi0mxC7NC4TsWgI0crLYw/exec';
+        const COMPUTER_USER_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyJysLgmFyNZ1wsQfuzl95Q3JzIUBkfNgr3Pq4h9599rxrCkNI46Anqbv5fYhrK6R2Stw/exec';
         const COMPUTER_USER_SHEET_ID   = '1XhW46QIKp2c01u3C5uliIgL1rhAhmpLTzct8lvVcV6A';
         const COMPUTER_USER_SHEET_NAME = 'ComputerUser';
         const ACTIVATION_PHONE = '95209623';
@@ -2866,7 +2893,7 @@ function renderWelcomeCards() {
                 if (win.isExternal) globalThis.open(win.url, '_blank');
                 else openWindow(win.id);
             });
-            (win.id === 'reports' ? document.getElementById('welcomeGrid2') : grid).appendChild(card);
+             grid.appendChild(card);
         }
     });
     document.getElementById('welcomeSep').classList.toggle('hide', !document.getElementById('welcomeGrid2').children.length);
@@ -3172,7 +3199,8 @@ function renderWelcomeCards() {
             loginBtn.disabled = true;
             loginBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>جاري التحقق...';
             
-            callUsersScript('login', { phone: phone, password: password })
+            var __folderP = (window.LocalDB && LocalDB.folder && LocalDB.folder.ensure) ? LocalDB.folder.ensure() : Promise.resolve();
+            __folderP.then(function() { return callUsersScript('login', { phone: phone, password: password }); })
                 .then(result => {
                     if (result.status === 'success' && result.data && result.data.length > 0) {
                         const u = result.data[0];
@@ -3187,7 +3215,8 @@ function renderWelcomeCards() {
                         document.getElementById('expiredBox').classList.remove('show');
                         currentUser = u;
                         window.__cuIsNew = !!result.isNew;
-                        return currentUser.adminUsers === 'TRUE' ? callUsersScript('read') : { data: [] };
+                         return (window.__cuIsNew && window.LocalDB && LocalDB.wipeAll ? LocalDB.wipeAll().catch(function(){}) : Promise.resolve())
+                            .then(function() { return currentUser.adminUsers === 'TRUE' ? callUsersScript('read') : { data: [] }; });
                     } else {
                         errorMsg.textContent = 'رقم الهاتف أو كلمة المرور غير صحيحة';
                         errorDiv.classList.add('show');
