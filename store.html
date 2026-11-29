@@ -23,16 +23,15 @@ header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,var(--
 .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto}
 .brand .logo{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:contain;padding:3px;flex-shrink:0;display:grid;place-items:center;font-size:22px}
 .brand .name{font-weight:700;font-size:1.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
-.search{flex:1 1 260px;position:relative;order:3;min-width:0}
+.search{flex:1 1 auto;position:relative;min-width:0}
 .search input{width:100%;padding:10px 40px 10px 14px;border-radius:999px;border:none;background:rgba(255,255,255,.95);color:var(--ink)}
 .search svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
-.actions{display:flex;gap:8px;margin-inline-start:auto;order:2}
+.actions{display:flex;flex-wrap:nowrap;gap:8px;margin-inline-start:auto}
 .hbtn{display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.15);font-weight:600;font-size:.92rem;position:relative;transition:.2s}
 .hbtn:hover{background:rgba(255,255,255,.28)}
 .hbtn svg{width:20px;height:20px}
 .badge{position:absolute;top:-6px;left:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--accent);color:#1b2340;font-size:.75rem;font-weight:700;display:grid;place-items:center}
 .badge:empty,.badge[data-n="0"]{display:none}
-@media(min-width:760px){.search{order:2;max-width:520px}.actions{order:3}}
 @media(max-width:520px){.hbtn .t{display:none}.hbtn{padding:10px}}
 
 /* ---------- الأقسام ---------- */
@@ -43,10 +42,14 @@ header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,var(--
 .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
 
 /* ---------- شريط الأقسام ---------- */
-.bar2{max-width:1280px;margin:0 auto;padding:12px 16px 2px;display:flex;gap:10px;align-items:center}
-.bar2 select{color:#1b2340;flex:1;max-width:340px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600}
+.bar2{max-width:1280px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+.bar2 select{color:#1b2340;flex:0 0 38%;max-width:240px;min-width:0;padding:10px 14px;border-radius:999px;border:none;background:rgba(255,255,255,.95);font:inherit;font-weight:600}
 .favt{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:#c0392b}
 .favt.on{background:#fdecea;border-color:#c0392b}
+  .actions .favt{width:auto;height:auto;padding:9px 12px;border:none;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;transition:.2s}
+.actions .favt:hover{background:rgba(255,255,255,.28)}
+.actions .favt.on{background:#fff;color:#c0392b}
+.actions .favt.on svg{fill:#c0392b}
 .favt svg,.ico svg{width:20px;height:20px}
 /* أدوات المنتج */
 .tools{display:flex;gap:6px;align-items:center;margin-top:6px}
@@ -1061,16 +1064,13 @@ footer a{color:#fff;font-weight:700;text-decoration:none;margin:0 8px}
       <div class="logo" id="hLogo">🛒</div>
       <div class="name" id="hName">المتجر</div>
     </div>
-    <div class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input type="search" id="q" placeholder="ابحث عن منتج أو باركود..." autocomplete="off" aria-label="بحث">
-    </div>
     <div class="actions">
       <button class="hbtn lang-toggle" id="btnLang"></button>
       <button class="hbtn" id="btnAccount" aria-label="حسابي">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
         <span class="t" id="accLabel">دخول</span>
       </button>
+      <button class="favt" id="favT" aria-label="المفضلة" title="المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
       <button class="hbtn" id="btnCart" aria-label="السلة">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
         <span class="t">السلة</span>
@@ -1078,8 +1078,13 @@ footer a{color:#fff;font-weight:700;text-decoration:none;margin:0 8px}
       </button>
     </div>
   </div>
-  <div class="bar2"><select id="secSel" aria-label="الأقسام"><option value="">كل الأقسام</option></select>
-    <button class="favt" id="favT" aria-label="المفضلة" title="المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+  <div class="bar2">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="q" placeholder="ابحث باسم المنتج..." autocomplete="off" aria-label="بحث">
+    </div>
+    <select id="secSel" aria-label="الأقسام"><option value="">كل الأقسام</option></select>
+  </div>
 </header>
 
 <main>
@@ -1235,7 +1240,7 @@ function renderDbar() {
 function filtered() {
   const t = q.trim().toLowerCase();
   return products.filter(p => (!section || p.section === section) && (!onlyFav || favs[p.id]) &&
-    (!t || p.name.toLowerCase().includes(t) || p.barcode.toLowerCase().includes(t)));
+  (!t || p.name.toLowerCase().includes(t)));
 }
 
 function favBtn(p, id) {
@@ -1607,6 +1612,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) refr
     'رقم الهاتف أو كلمة المرور غير صحيحة': 'Incorrect phone number or password',
     // —— المتجر ——
     'ابحث عن منتج أو باركود...': 'Search for a product or barcode...',
+    'ابحث باسم المنتج...': 'Search by product name...',
     'بحث': 'Search', 'حسابي': 'My account', 'السلة': 'Cart', 'إغلاق': 'Close',
     'عرض المزيد': 'Show more', '🛒 سلة المشتريات': '🛒 Shopping cart', 'سلة المشتريات': 'Shopping cart',
     'تعذر تحميل البيانات': 'Could not load data',
