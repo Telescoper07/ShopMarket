@@ -1175,6 +1175,7 @@ function normalize(p) {
 
 async function loadData() {
   try {
+    await LocalDB.folder.init();
     const [rows, comp, reg] = await Promise.all([
       LocalDB.getAll('products'),
       api('company', 'read'),
@@ -1194,6 +1195,7 @@ async function loadData() {
 }
 
 function cleanCart() {
+  if (!products.length) return; 
   let changed = false;
   for (const id in cart) {
     const p = byId[id];
