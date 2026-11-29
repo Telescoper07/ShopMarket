@@ -1726,7 +1726,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) refr
 
   function updateButtons() {
     document.querySelectorAll('.lang-toggle').forEach(b => {
-      b.innerHTML = '🌐 ' + (lang === 'ar' ? 'English' : 'العربية');
+      b.innerHTML = '🌐 ' + (lang === 'ar' ? 'E' : 'ع');
       b.title = lang === 'ar' ? 'Switch to English' : 'التحويل إلى العربية';
     });
   }
