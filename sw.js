@@ -1,4 +1,4 @@
-const CACHE = 'ShopMARKET-v8';
+const CACHE = 'ShopMARKET-v9';
 const ASSETS = ['./', './index.html', './store.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
