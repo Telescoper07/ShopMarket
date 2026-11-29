@@ -51,6 +51,7 @@ header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,var(--
 .actions .favt.on{background:#fff;color:#c0392b}
 .actions .favt.on svg{fill:#c0392b}
 .favt svg,.ico svg{width:20px;height:20px}
+  .actions .favt{position:relative}
 /* أدوات المنتج */
 .tools{display:flex;gap:6px;align-items:center;margin-top:6px}
 .tools .step{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:1}
@@ -1070,7 +1071,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none;margin:0 8px}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
         <span class="t" id="accLabel">دخول</span>
       </button>
-      <button class="favt" id="favT" aria-label="المفضلة" title="المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+   <button class="favt" id="favT" aria-label="المفضلة" title="المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="badge" id="favBadge" data-n="0"></span></button>
       <button class="hbtn" id="btnCart" aria-label="السلة">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
         <span class="t">السلة</span>
@@ -1222,11 +1223,19 @@ function renderFooter() {
 }
 
 /* ================= الأقسام والمنتجات ================= */
+function updateFavBadge() {
+  const n = Object.keys(favs).filter(id => byId[id]).length;
+  const b = $('favBadge');
+  b.textContent = n || '';
+  b.dataset.n = n;
+}
+  
 function renderChips() {
   const secs = [...new Set(products.map(p => p.section).filter(Boolean))].sort((x, y) => x.localeCompare(y, 'ar'));
   if (section && !secs.includes(section)) section = '';
   $('secSel').innerHTML = '<option value="">كل الأقسام</option>' + secs.map(x => '<option value="' + esc(x) + '"' + (section === x ? ' selected' : '') + '>' + esc(x) + '</option>').join('');
   $('favT').classList.toggle('on', onlyFav);
+  updateFavBadge();
 }
 
 function renderDbar() {
@@ -1540,7 +1549,7 @@ $('grid').addEventListener('click', e => {
     else { setQty(id, n + k); toast('أُضيف إلى السلة'); }
     pend[id] = 1;
   }
-  else if (b.dataset.a === 'fav') { if (favs[id]) delete favs[id]; else favs[id] = 1; store.set('store_favs', favs); if (onlyFav) renderGrid(); else { b.classList.toggle('on', !!favs[id]); } }
+else if (b.dataset.a === 'fav') { if (favs[id]) delete favs[id]; else favs[id] = 1; store.set('store_favs', favs); updateFavBadge(); if (onlyFav) renderGrid(); else { b.classList.toggle('on', !!favs[id]); } }
 });
 $('cartBody').addEventListener('click', e => {
   const b = e.target.closest('button[data-c]'); if (!b) return;
