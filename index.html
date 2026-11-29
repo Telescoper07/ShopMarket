@@ -700,6 +700,8 @@
 .expired-actions .exp-wa{background:#25d366}.expired-actions .exp-call{background:#1e2a5a}
 .rpt-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}
 .rpt-filters label{display:block;font-size:.78rem;color:#6c757d;margin-bottom:2px}
+.rpt-summary{flex-wrap:nowrap;overflow-x:auto}
+.rpt-card{flex:1 0 120px}
 .rpt-summary{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .rpt-card{flex:1;min-width:140px;background:#f4f6fb;border-radius:12px;padding:10px 14px;border:1px solid #e3e7f3}
 .rpt-card small{display:block;color:#6c757d;font-size:.75rem}.rpt-card b{font-size:1.1rem;color:#1e2a5a}
@@ -721,6 +723,143 @@
 #welcomeScreen .welcome-sep{height:1px;max-width:800px;margin:7px auto 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
 html,body{background:#5d91eb !important}#mainApp{min-height:100vh}
 #welcomeScreen .welcome-grid2{margin-top:8px}#welcomeScreen .welcome-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;max-width:620px}#welcomeScreen .welcome-grid .welcome-card{flex:none;max-width:none;min-width:0;width:auto}#welcomeScreen .welcome-grid2 .welcome-card{grid-column:2}@media(max-width:768px){#welcomeScreen .welcome-grid{grid-template-columns:repeat(2,1fr);gap:12px;max-width:420px;padding:0 12px}#welcomeScreen .welcome-grid2 .welcome-card{grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}#welcomeScreen .welcome-sep{max-width:396px}}#welcomeScreen .welcome-grid2:empty,#welcomeScreen .welcome-sep.hide{display:none}
+/* زر خروج شاشة الترحيب */
+.welcome-top-logout{position:fixed;top:14px;inset-inline-start:14px;z-index:5;background:rgba(220,53,69,.9);color:#fff;border:none;border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.app-navbar .user-badge .nav-btn{padding:3px 10px;font-size:.75rem;margin-inline-start:auto}
+
+/* الجوال: أيقونات الصفحات في صفين */
+@media (max-width:576px){
+  .app-navbar .nav-actions{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+  .app-navbar .nav-actions .nav-btn{flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:6px 2px;font-size:.65rem;line-height:1.2;text-align:center}
+  .app-navbar .nav-actions .nav-btn i{font-size:1.1rem}
+  .app-navbar .user-badge{justify-content:flex-start}
+}
+
+/* نافذة المنتجات: حقول البحث في صف واحد */
+#storage .filter-bar{flex-wrap:nowrap}
+#storage .filter-bar .filter-group{flex:1 1 0;min-width:0}
+#storage .filter-bar .filter-group:last-child{flex:0 0 auto}
+#storage .filter-bar .filter-group input,
+#storage .filter-bar .filter-group select{min-width:0;width:100%}
+@media (max-width:576px){
+  #storage .filter-bar{flex-direction:row !important;align-items:center;gap:5px;padding:6px}
+  #storage .filter-bar .filter-group{gap:3px}
+  #storage .filter-bar .filter-group label{display:none}
+  #storage .filter-bar .filter-group input,
+  #storage .filter-bar .filter-group select{padding:4px;font-size:.7rem}
+}
+@media (max-width:576px){
+  /* البحث + المسح في صف واحد */
+  #users .filter-bar,#orders .filter-bar,#bills .filter-bar{flex-direction:row !important;flex-wrap:nowrap;align-items:center;gap:4px;padding:6px}
+  #users .filter-bar .filter-group,#orders .filter-bar .filter-group,#bills .filter-bar .filter-group{flex:1 1 0 !important;min-width:0;gap:0}
+  #users .filter-bar .filter-group:first-child,#orders .filter-bar .filter-group:first-child,#bills .filter-bar .filter-group:first-child{flex:2 1 0 !important}
+  #users .filter-bar .filter-group:last-child,#orders .filter-bar .filter-group:last-child,#bills .filter-bar .filter-group:last-child{flex:0 0 auto !important}
+  #users .filter-bar label,#orders .filter-bar label,#bills .filter-bar label{display:none}
+  #users .filter-bar input,#users .filter-bar select,
+  #orders .filter-bar input,#orders .filter-bar select,
+  #bills .filter-bar input,#bills .filter-bar select{min-width:0;width:100%;padding:4px;font-size:.68rem}
+  #users .filter-bar .btn,#orders .filter-bar .btn,#bills .filter-bar .btn{padding:4px 7px;font-size:.7rem;white-space:nowrap}
+
+  /* المجاميع في صف واحد */
+  #users .summary-bar,#orders .summary-bar,#bills .summary-bar{flex-direction:row !important;flex-wrap:nowrap;gap:4px;padding:6px 4px;align-items:stretch}
+  #users .summary-item,#orders .summary-item,#bills .summary-item{flex:1 1 0;min-width:0;flex-direction:column;gap:1px;text-align:center}
+  #users .summary-item .label,#orders .summary-item .label,#bills .summary-item .label{font-size:.58rem;line-height:1.2}
+  #users .summary-item .label i,#orders .summary-item .label i,#bills .summary-item .label i{display:none}
+  #users .summary-item .value,#orders .summary-item .value,#bills .summary-item .value{font-size:.75rem}
+
+  /* التقارير: صف واحد (تمرير أفقي لأن الحقول كثيرة) */
+  .rpt-filters{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .rpt-filters>div{flex:0 0 110px !important;min-width:0 !important}
+  .rpt-summary{flex-wrap:nowrap;overflow-x:auto;gap:6px}
+  .rpt-card{flex:1 0 85px;min-width:85px;padding:6px 8px}
+}
+.qr-wrap{display:flex;gap:6px;align-items:center}
+.qr-wrap input{min-width:0;flex:1}
+.qr-sm{width:55px;height:55px;border:1px solid #dee2e6;border-radius:8px;cursor:pointer;display:block;background:#fff;padding:3px}
+.qr-cap{font-size:9px;color:#6c757d;display:block;margin-top:2px;text-align:center}
+.comp-logo{width:110px;height:110px;border-radius:50%;object-fit:cover;border:2px solid #1e2a5a;background:#f8f9fa}
+.loc-row,.loc-link-row{display:flex;gap:6px;align-items:flex-end;flex-wrap:nowrap}
+.loc-row input,.loc-link-row .link-in{flex:1;min-width:0}
+.deliv-box{flex:0 0 auto;text-align:center}
+.deliv-box input{width:100px;text-align:center;font-weight:bold;border:2px solid #1e2a5a;border-radius:8px;padding:6px}
+.comp-footer{display:flex;gap:8px;justify-content:center;flex-wrap:nowrap}
+@media (max-width:576px){
+  .qr-sm{width:34px;height:34px;padding:2px}
+  .qr-cap{display:none}
+  .comp-logo{width:80px;height:80px}
+  .deliv-box input{width:70px;font-size:.75rem;padding:4px}
+  .deliv-box label,.loc-link-row label{font-size:.65rem}
+  .loc-row .btn span{display:none}
+  .comp-footer{gap:4px;padding:10px 8px !important}
+  .comp-footer .btn{font-size:.68rem;padding:6px 6px;white-space:nowrap}
+  .comp-footer .btn i{display:none}
+  #companyModal .form-control{font-size:.75rem;padding:5px 6px}
+}@media (max-width:576px){
+  #storage .summary-bar{flex-direction:row !important;flex-wrap:nowrap;gap:4px;padding:6px 4px;align-items:stretch}
+  #storage .summary-item{flex:1 1 0;min-width:0;flex-direction:column;gap:1px;text-align:center}
+  #storage .summary-item .label{font-size:.6rem}
+  #storage .summary-item .label i{display:none}
+  #storage .summary-item .value{font-size:.75rem}
+}
+@media (max-width:576px){
+  /* الزبون والهاتف والموقع في صف واحد */
+  #cashier .cashier-content > .form-row:first-child{flex-wrap:nowrap !important;gap:3px !important}
+  #cashier .cashier-content > .form-row:first-child > .form-group{min-width:0 !important;flex:1 1 0 !important}
+  #cashier .cashier-content > .form-row:first-child .field-label{display:none !important}
+  #cashier .cashier-content > .form-row:first-child .search-box,
+  #cashier .cashier-content > .form-row:first-child .input-with-label{padding:0 3px !important;gap:2px !important}
+  #cashier .cashier-content > .form-row:first-child input{min-width:0;font-size:.7rem;padding:6px 2px !important}
+  #cashier #openCustomersBtn{padding:6px 8px !important}
+
+  /* الإجماليات: صفان مع تحريك أفقي */
+@media (max-width:576px){
+  #cashier .summary-grid{
+    display:grid !important;
+    grid-template-rows:repeat(2,auto);
+    grid-auto-flow:column;
+    grid-template-columns:none !important;
+    grid-auto-columns:128px;
+    overflow-x:auto;
+    gap:6px !important;
+    padding-bottom:4px;
+    -webkit-overflow-scrolling:touch;
+  }
+  #cashier .summary-grid .summary-item{
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:center !important;
+    gap:3px !important;
+    min-width:0;
+    overflow:hidden;
+    padding:5px 6px !important;
+  }
+  #cashier .summary-grid .summary-item label{
+    font-size:.68rem !important;
+    white-space:normal !important;
+    line-height:1.2;
+    text-align:center;
+  }
+  #cashier .summary-grid .summary-item input{
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    flex:none !important;
+    box-sizing:border-box;
+  }
+}
+  /* الأزرار وطريقة الدفع: صفان مع تحريك أفقي */
+  #cashier .actions-bar{display:grid !important;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:max-content;justify-content:start !important;overflow-x:auto;gap:6px !important;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  #cashier .actions-bar .payment-method-group{margin:0 !important;grid-row:span 2;align-self:center}
+}
+html[lang="ar"] #products-table th .en,
+html[lang="en"] #products-table th .ar,
+html[lang="ar"] #productsTable th .en,
+html[lang="en"] #productsTable th .ar{display:none}
+
+
+
+
+
 /* ===== زر تثبيت التطبيق (أسفل النافذة) ===== */
 #installBar {
   display: none;
@@ -1558,15 +1697,15 @@ body.has-install-bar { padding-bottom: 80px; }
         emit();
         return { reload };
     }
-    async function grantFolder() {
-        if (!sync.handle) return { reload: false };
-        sync.granted = await perm(sync.handle, true);
-        let reload = false;
-        if (sync.granted) reload = await reconcile();
-        emit();
-        return { reload };
-    }
-
+async function grantFolder() {
+    if (!sync.handle) sync.handle = await loadHandle();
+    if (!sync.handle) return { reload: false };
+    sync.granted = await perm(sync.handle, true);
+    let reload = false;
+    if (sync.granted) reload = await reconcile();
+    emit();
+    return { reload };
+}
  async function wipeAll() {
         sync.importing = true;
         try {
@@ -1576,20 +1715,27 @@ body.has-install-bar { padding-bottom: 80px; }
         await saveNow();   // يكتب ملفاً فارغاً في OPFS وفي المجلد المرتبط
     }
     // يُستدعى عند نقرة المستخدم: أول مرة يفتح نافذة اختيار المجلد، وبعدها يعيد منح الإذن تلقائياً
-    async function ensureFolder() {
-        const r = { reload: false };
-        if (!FOLDER_SUPPORTED) return r;
-        try {
-            if (!sync.handle) {
-                if (localStorage.getItem('lb_folder_declined') === '1') return r;
-                try { return await connectFolder(); }
-                catch (e) { if (e && e.name === 'AbortError') { try { localStorage.setItem('lb_folder_declined', '1'); } catch (x) {} } }
-            } else if (!sync.granted) {
-                return await grantFolder();
+async function ensureFolder() {
+    const r = { reload: false };
+    if (!FOLDER_SUPPORTED) return r;
+    try {
+        // مجلد محفوظ سابقاً: لا نفتح نافذة الاختيار أبداً، فقط نعيد طلب الإذن
+        if (!sync.handle) sync.handle = await loadHandle();
+        if (sync.handle) {
+            if (!sync.granted) return await grantFolder();
+            return r;
+        }
+        // لا يوجد مجلد محفوظ: نطلب الاختيار مرة واحدة فقط
+        if (localStorage.getItem('lb_folder_declined') === '1') return r;
+        try { return await connectFolder(); }
+        catch (e) {
+            if (e && e.name === 'AbortError') {
+                try { localStorage.setItem('lb_folder_declined', '1'); } catch (x) {}
             }
-        } catch (e) { /* تجاهل */ }
-        return r;
-    }
+        }
+    } catch (e) { /* تجاهل */ }
+    return r;
+}
 
 
     async function disconnectFolder() {
@@ -1736,9 +1882,10 @@ body.has-install-bar { padding-bottom: 80px; }
                 <div class="welcome-user"><i class="fas fa-user-circle"></i> <span id="welcomeUserName">المستخدم</span></div>
             </div>
             <div class="welcome-grid" id="welcomeGrid"></div>
+            <div class="welcome-sep" id="welcomeSep"></div>
             <div class="welcome-grid welcome-grid2" id="welcomeGrid2"></div>
             <div style="text-align: center; margin-top: 25px;">
-                <button class="welcome-logout" id="welcomeLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج</button>
+                <button class="welcome-logout" id="welcomeLogoutBtn"><i class="fas fa-sign-out-alt me-2"></i></button>
             </div>
         </div>
     </div>
@@ -1755,6 +1902,7 @@ body.has-install-bar { padding-bottom: 80px; }
                     <span id="navUserName">المستخدم</span>
            
                     <span id="connectionStatus" class="status-badge disconnected"><i class="fas fa-circle"></i></span>
+<button type="button" class="nav-btn logout-btn-nav" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
                 </div>
                 <div class="nav-actions" id="navActions"></div>
             </div>
@@ -1803,7 +1951,7 @@ body.has-install-bar { padding-bottom: 80px; }
                                     </select>
                                 </div>
                                 <div class="filter-group">
-                                    <button class="btn btn-sm btn-outline-secondary" id="clearUserFiltersBtn"><i class="fas fa-times"></i> مسح</button>
+                                    <button class="btn btn-sm btn-outline-secondary" id="clearUserFiltersBtn"><i class="fas fa-times"></i></button>
                                 </div>
                             </div>
 
@@ -1874,9 +2022,9 @@ body.has-install-bar { padding-bottom: 80px; }
                                     <select id="filterSupplier"><option value="">جميع الموردين</option></select>
                                 </div>
                                 <div class="filter-group">
-                                    <button class="btn btn-sm btn-outline-secondary" id="clearProductFiltersBtn"><i class="fas fa-times"></i> مسح</button>
+                                    <button class="btn btn-sm btn-outline-secondary" id="clearProductFiltersBtn"><i class="fas fa-times"></i></button>
                                     <button class="btn btn-outline-success btn-sm" id="printBarcodesBtn" title="طباعة باركود المنتجات المفلترة">
-                                        <i class="fas fa-print me-1"></i>طباعة الباركود
+                                        <i class="fas fa-print me-1"></i>الباركود
                                     </button>
                                 </div>
                             </div>
@@ -1917,23 +2065,12 @@ body.has-install-bar { padding-bottom: 80px; }
                                     <tbody id="productsTableBody"></tbody>
                                 </table>
                             </div>
-                            <div class="summary-bar" id="productSummaryBar">
-                                <div class="summary-item">
-                                    <span class="label"><i class="fas fa-cubes"></i> إجمالي المنتجات:</span>
-                                    <span class="value" id="totalProducts">0</span>
-                                </div>
-                                <div class="summary-item">
-                                    <span class="label"><i class="fas fa-plus-circle"></i> إجمالي المضاف:</span>
-                                    <span class="value" id="totalAvailable">0</span>
-                                </div>
-                                <div class="summary-item">
-                                    <span class="label"><i class="fas fa-warehouse"></i> إجمالي المخزون:</span>
-                                    <span class="value" id="totalStock">0</span>
-                                </div>
-                                <div class="summary-item">
-                                    <span class="label"><i class="fas fa-money-bill-wave"></i> إجمالي القيمة:</span>
-                                    <span class="value" id="totalValue">0.00</span>
-                                </div>
+                  <div class="summary-bar" id="productSummaryBar">
+    <div class="summary-item"><span class="label"><i class="fas fa-cubes"></i> المنتجات:</span><span class="value" id="totalProducts">0</span></div>
+    <div class="summary-item"><span class="label"><i class="fas fa-plus-circle"></i> المضاف:</span><span class="value" id="totalAvailable">0</span></div>
+    <div class="summary-item"><span class="label"><i class="fas fa-warehouse"></i> المخزون:</span><span class="value" id="totalStock">0</span></div>
+    <div class="summary-item"><span class="label"><i class="fas fa-money-bill-wave"></i> القيمة:</span><span class="value" id="totalValue">0.00</span></div>
+</div>
                             </div>
                         </div>
                     </div>
@@ -1966,16 +2103,12 @@ body.has-install-bar { padding-bottom: 80px; }
                                     </select>
                                 </div>
                                 <div class="filter-group">
-                                    <label><i class="fas fa-calendar"></i> من تاريخ</label>
-                                    <input type="text" id="filterOrderDateFrom" />
-                                </div>
-                                <div class="filter-group">
-                                    <label><i class="fas fa-calendar"></i> إلى تاريخ</label>
-                                    <input type="text" id="filterOrderDateTo" />
+                                 <input type="text" id="filterOrderDateFrom" placeholder="من تاريخ" />
+                                <input type="text" id="filterOrderDateTo" placeholder="إلى تاريخ" />
                                 </div>
                                 <div class="filter-group">
                                     <button class="btn btn-sm btn-outline-secondary" id="clearOrderFiltersBtn">
-                                        <i class="fas fa-times"></i> مسح
+                                        <i class="fas fa-times"></i> 
                                     </button>
                                 </div>
                             </div>
@@ -2052,7 +2185,7 @@ body.has-install-bar { padding-bottom: 80px; }
                 </div>
                 <div class="filter-group">
                     <button class="btn btn-sm btn-outline-secondary" onclick="clearBillFilters()">
-                        <i class="fas fa-times"></i> مسح
+                        <i class="fas fa-times"></i> 
                     </button>
                 </div>
             </div>
@@ -2109,9 +2242,9 @@ body.has-install-bar { padding-bottom: 80px; }
     <div class="card">
         <div class="card-header">
             <i class="fas fa-cash-register me-2"></i>الكاشير
-            <span style="font-size:1.3rem;"><i class="fas fa-user"></i> <span id="cashier-name">أحمد محمد</span></span>
-            <span style="font-size:1.3rem;"><i class="fas fa-calendar-alt"></i> <span id="current-date"></span></span>
-            <span style="font-size:1.3rem;"><i class="fas fa-receipt"></i> <span id="invoice-number"></span></span>
+            <span style="font-size:1.0rem;"><i class="fas fa-user"></i> <span id="cashier-name">أحمد محمد</span></span>
+            <span style="font-size:1.0rem;"><i class="fas fa-calendar-alt"></i> <span id="current-date"></span></span>
+            <span style="font-size:1.0rem;"><i class="fas fa-receipt"></i> <span id="invoice-number"></span></span>
         </div>
         <div class="card-body">
             <div class="cashier-container" style="display:block; width:100%; max-width:2000px; margin:0 auto; padding:0; background:white; border-radius:20px; overflow:hidden; box-shadow:0 20px 40px rgba(0,0,0,0.1); box-sizing:border-box;">
@@ -2167,16 +2300,16 @@ body.has-install-bar { padding-bottom: 80px; }
                     <table id="products-table" style="width:100%; display:block; border-collapse:collapse; background:white; table-layout:fixed;">
                         <thead>
                             <tr>
-                                <th style="width:40px; text-align:center; line-height:1.2; background-color: #1e2a5a;color:#ffffff;">#</th>
-                                <th style="width:627px; text-align:center; line-height:1.2; background-color: #1e2a5a;color:#ffffff;">السلعة / الباركود<br><small style="display:block; font-size:11px; color:#ffffff; margin-top:2px;">PRODUCT / BARCODE</small></th>
-                                <th style="display:none; text-align:center; line-height:1.2; background-color: #1e2a5a;color:#ffffff;">القسم<br><small style="display:block; font-size:11px; color:#ffffff; margin-top:2px;">SECTION</small></th>
-                                <th style="width:105px; text-align:center; line-height:1.2; background-color: #1e2a5a;color:#ffffff;">السعر<br><small style="display:block; font-size:11px; color:#ffffff; margin-top:2px;">PRICE</small></th>
-                                <th style="width:105px; text-align:center; line-height:1.2; background-color: #1e2a5a;color:#ffffff;">الكمية<br><small style="display:block; font-size:11px; color:#ffffff; margin-top:2px;">(Ctrl+Q)</small></th>
-                                <th style="width:105px; text-align:center; line-height:1.2; background-color: #1e2a5a;color:#ffffff;">الاجمالي<br><small style="display:block; font-size:11px; color:#ffffff; margin-top:2px;">AMOUNT</small></th>
-                                <th style="width:105px; text-align:center; line-height:1.2; background-color: #1e2a5a;color:#ffffff;">الضريبة<br><small style="display:block; font-size:11px; color:#ffffff; margin-top:2px;">TAX</small></th>
-                                <th style="width:105px; text-align:center; line-height:1.2; background-color: #1e2a5a;color:#ffffff;">المجموع<br><small style="display:block; font-size:11px; color:#ffffff; margin-top:2px;">TOTAL</small></th>
-                                <th style="width:100px; text-align:center; line-height:1.2; background-color: #1e2a5a;color:#ffffff;">حذف<br><small style="display:block; font-size:11px; color:#ffffff; margin-top:2px;">DELETE</small></th>
-                            </tr>
+                          <th style="width:40px; text-align:center; background-color:#1e2a5a; color:#fff;">#</th>
+<th style="width:627px; text-align:center; background-color:#1e2a5a; color:#fff;"><span class="ar">السلعة / الباركود</span><span class="en">PRODUCT / BARCODE</span></th>
+<th style="display:none;"></th>
+<th style="width:105px; text-align:center; background-color:#1e2a5a; color:#fff;"><span class="ar">السعر</span><span class="en">PRICE</span></th>
+<th style="width:105px; text-align:center; background-color:#1e2a5a; color:#fff;"><span class="ar">الكمية</span><span class="en">QTY</span><small style="display:block; font-size:11px;">(Ctrl+Q)</small></th>
+<th style="width:105px; text-align:center; background-color:#1e2a5a; color:#fff;"><span class="ar">الإجمالي</span><span class="en">AMOUNT</span></th>
+<th style="width:105px; text-align:center; background-color:#1e2a5a; color:#fff;"><span class="ar">الضريبة</span><span class="en">TAX</span></th>
+<th style="width:105px; text-align:center; background-color:#1e2a5a; color:#fff;"><span class="ar">المجموع</span><span class="en">TOTAL</span></th>
+<th style="width:100px; text-align:center; background-color:#1e2a5a; color:#fff;"><span class="ar">حذف</span><span class="en">DELETE</span></th>
+</tr>
                         </thead>
                         <tbody id="cart-items-body" ></tbody>
                     </table>
@@ -2239,20 +2372,18 @@ body.has-install-bar { padding-bottom: 80px; }
     </div>
 </div>
                <div class="actions-bar" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:10px; justify-content:center;">
-    <!-- الأزرار الموجودة -->
-    <div class="payment-method-group" style="display:inline-flex; align-items:center; gap:5px; background:white; padding:5px 13px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); margin:0 10px;">
-        <label style="font-weight:300; color:#495057; margin:0; white-space:nowrap;">طريقة الدفع(F4):</label>
-        <select id="payment-method" class="payment-method-select" style="padding:6px 12px; border:2px solid #dee2e6; border-radius:6px; font-size:0.9rem; font-weight:500; background:white; cursor:pointer; transition:0.2s; font-family:'Tajawal', sans-serif;">
-            <option value="Visa">💳 فيزا</option>
-            <option value="Cash">💵 كاش</option>
-            <option value="BankT">🏦 تحويل بنكي</option>
-            <option value="Check">📝 شيك</option>
-            <option value="Debtor">📋 آجل</option>
-            <option value="Other">🔄 أخرى</option>
-        </select>
-    </div>
-    
     <button class="btn btn-success" onclick="payFullAmount()" style="padding:8px 16px; border:none; border-radius:8px; cursor:pointer; font-weight:500; display:inline-flex; align-items:center; gap:8px; transition:0.2s; white-space:nowrap; background:#2883a7; color:white; height:40px;">دفع كامل (F9)</button>
+<span style="display:inline-flex; align-items:center; gap:4px; height:40px;">
+    <select id="payment-method" class="payment-method-select" style="padding:6px 12px; border:2px solid #dee2e6; border-radius:6px; font-size:0.9rem; font-weight:500; background:white; cursor:pointer; transition:0.2s; font-family:'Tajawal', sans-serif;">
+        <option value="Visa">💳 فيزا</option>
+        <option value="Cash">💵 كاش</option>
+        <option value="BankT">🏦 تحويل بنكي</option>
+        <option value="Check">📝 شيك</option>
+        <option value="Debtor">📋 آجل</option>
+        <option value="Other">🔄 أخرى</option>
+    </select>
+    <span style="font-weight:600; color:#495057; white-space:nowrap;">(F4)</span>
+</span>
     <button class="btn btn-successSave" onclick="saveInvoice()" style="padding:8px 16px; border:none; border-radius:8px; cursor:pointer; font-weight:500; display:inline-flex; align-items:center; gap:8px; transition:0.2s; white-space:nowrap; background:#218838; color:white; height:40px;">حفظ (F2)</button>
     <button class="btn btn-infoClean" onclick="clearCashierWithConfirm()" style="padding:8px 16px; border:none; border-radius:8px; cursor:pointer; font-weight:500; display:inline-flex; align-items:center; gap:8px; transition:0.2s; white-space:nowrap; background:#dc3545; color:white; height:40px;">تصفية (Ctrl+B)</button>
     
@@ -2506,136 +2637,88 @@ body.has-install-bar { padding-bottom: 80px; }
     </div>
 
     <!-- ===== نافذة بيانات الشركة ===== -->
-    <div id="companyModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); backdrop-filter:blur(6px); justify-content:center; align-items:center; z-index:100010; padding:15px;">
+    <div id="companyModal" style="display:none; z-index:100010; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); backdrop-filter:blur(6px); justify-content:center; align-items:center; z-index:100010; padding:15px;">
         <div style="background:white; border-radius:18px; width:95%; max-width:950px; max-height:92vh; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,0.4);">
             <div style="background:linear-gradient(135deg,#1e2a5a,#2a3a7a); color:white; padding:15px 22px; display:flex; justify-content:space-between; align-items:center; flex-shrink:0;">
                 <h4 style="margin:0;"><i class="fas fa-building me-2"></i>بيانات الشركة</h4>
                 <button onclick="closeCompanyModal()" style="background:none; border:none; color:white; font-size:26px; cursor:pointer;"><i class="fas fa-times"></i></button>
             </div>
-            <div style="padding:20px; overflow-y:auto; flex:1;">
-                <input type="hidden" id="compIDCompany" value="" />
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label>اسم الشركة</label>
-                        <textarea id="compName" class="form-control" rows="2" placeholder="اسم الشركة"></textarea>
-                    </div>
-                    <div class="col-md-3">
-                        <label>رقم سجل الشركة</label>
-                        <input type="text" id="compNO" class="form-control" />
-                    </div>
-                    <div class="col-md-3">
-                        <label>هاتف الشركة</label>
-                        <input type="text" id="compPhone" class="form-control" />
-                    </div>
-                    <div class="col-md-3">
-                        <label>رمز البريد</label>
-                        <input type="text" id="compPO" class="form-control" />
-                    </div>
-                    <div class="col-md-3">
-                        <label>صندوق البريد</label>
-                        <input type="text" id="compPOBox" class="form-control" />
-                    </div>
-                    <div class="col-md-6">
-                        <label><i class="fas fa-envelope"></i> ايميل الشركة</label>
-                        <div style="display:flex; gap:8px; align-items:center;">
-                            <input type="email" id="compEmail" class="form-control" oninput="generateQR(this.value ? 'mailto:'+this.value : '', 'compEmailQRImg','compEmailQR')" />
-                            <div style="text-align:center; flex-shrink:0;">
-                                <img id="compEmailQRImg" class="qr-image" style="width:55px;height:55px;border:1px solid #dee2e6;border-radius:8px;cursor:pointer;display:block;background:white;padding:3px;" onclick="openQrZoom(this)" />
-                                <span style="font-size:9px;color:#6c757d;display:block;margin-top:2px;">QR Code</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <label><i class="fab fa-whatsapp"></i> واتساب الشركة</label>
-                        <div style="display:flex; gap:8px; align-items:center;">
-                            <input type="text" id="compWhats" class="form-control" placeholder="رقم الواتساب" oninput="generateQR(this.value ? 'https://wa.me/'+this.value.replace(/[^0-9]/g,'') : '', 'compWhatsQRImg','compWhatsQR')" />
-                            <div style="text-align:center; flex-shrink:0;">
-                                <img id="compWhatsQRImg" class="qr-image" style="width:55px;height:55px;border:1px solid #dee2e6;border-radius:8px;cursor:pointer;display:block;background:white;padding:3px;" onclick="openQrZoom(this)" />
-                                <span style="font-size:9px;color:#6c757d;display:block;margin-top:2px;">QR Code</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <label><i class="fab fa-instagram"></i> انستجرام الشركة</label>
-                        <div style="display:flex; gap:8px; align-items:center;">
-                            <input type="text" id="compInsta" class="form-control" placeholder="رابط أو اسم الحساب" oninput="generateQR(this.value, 'compInstaQRImg','compInstaQR')" />
-                            <div style="text-align:center; flex-shrink:0;">
-                                <img id="compInstaQRImg" class="qr-image" style="width:55px;height:55px;border:1px solid #dee2e6;border-radius:8px;cursor:pointer;display:block;background:white;padding:3px;" onclick="openQrZoom(this)" />
-                                <span style="font-size:9px;color:#6c757d;display:block;margin-top:2px;">QR Code</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <label><i class="fab fa-snapchat"></i> سناب شات الشركة</label>
-                        <div style="display:flex; gap:8px; align-items:center;">
-                            <input type="text" id="compSnap" class="form-control" placeholder="رابط أو اسم الحساب" oninput="generateQR(this.value, 'compSnapQRImg','compSnapQR')" />
-                            <div style="text-align:center; flex-shrink:0;">
-                                <img id="compSnapQRImg" class="qr-image" style="width:55px;height:55px;border:1px solid #dee2e6;border-radius:8px;cursor:pointer;display:block;background:white;padding:3px;" onclick="openQrZoom(this)" />
-                                <span style="font-size:9px;color:#6c757d;display:block;margin-top:2px;">QR Code</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <label><i class="fab fa-facebook"></i> فيسبوك الشركة</label>
-                        <div style="display:flex; gap:8px; align-items:center;">
-                            <input type="text" id="compFace" class="form-control" placeholder="رابط الصفحة" oninput="generateQR(this.value, 'compFaceQRImg','compFaceQR')" />
-                            <div style="text-align:center; flex-shrink:0;">
-                                <img id="compFaceQRImg" class="qr-image" style="width:55px;height:55px;border:1px solid #dee2e6;border-radius:8px;cursor:pointer;display:block;background:white;padding:3px;" onclick="openQrZoom(this)" />
-                                <span style="font-size:9px;color:#6c757d;display:block;margin-top:2px;">QR Code</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <label><i class="fas fa-map-marker-alt"></i> موقع الشركة</label>
-                        <div style="display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-                            <input type="text" id="compLocationSearch" class="form-control" placeholder="ابحث عن موقع..." style="flex:1; min-width:200px;">
-                            <button type="button" class="btn btn-info btn-sm" onclick="searchCompanyLocation()"><i class="fas fa-search"></i> بحث</button>
-                            <button type="button" class="btn btn-success btn-sm" onclick="useCurrentLocation()"><i class="fas fa-crosshairs"></i> الموقع الحالي</button>
-                        </div>
-                        <div id="companyMap" style="width:100%; height:250px; border-radius:10px; border:1px solid #dee2e6;"></div>
-                        <div style="display:flex; align-items:center; gap:10px; margin-top:8px;">
-                            <input type="text" id="compLocationLink" class="form-control form-control-sm" readonly placeholder="رابط الموقع" style="flex:1;">
-                            <div style="text-align:center; flex-shrink:0;">
-                                <img id="compLocatQRImg" class="qr-image" style="width:55px;height:55px;border:1px solid #dee2e6;border-radius:8px;cursor:pointer;display:block;background:white;padding:3px;" onclick="openQrZoom(this)" />
-                                <span style="font-size:9px;color:#6c757d;display:block;margin-top:2px;">QR Code</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 text-center">
-                        <label>لوجو الشركة</label><br>
-                        <img id="compLogoPreview" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:2px solid #1e2a5a;background:#f8f9fa;" />
-                        <input type="file" accept="image/*" class="form-control form-control-sm mt-2" onchange="handleCompanyImage(event,'compLogoPreview','compLogo')">
-                    </div>
-                    <div class="col-md-4 text-center">
-                        <label>ختم الشركة (STAMP)</label><br>
-                        <img id="compFooterPreview" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:2px solid #1e2a5a;background:#f8f9fa;" />
-                        <input type="file" accept="image/*" class="form-control form-control-sm mt-2" onchange="handleCompanyImage(event,'compFooterPreview','compFooter')">
-                    </div>
-                    <div class="col-md-4 text-center">
-                        <label><i class="fas fa-truck"></i> سقف مبلغ التوصيل (ر.ع)</label><br>
-                        <input type="number" id="compDelivaryPrice" class="form-control" step="0.001" min="0" placeholder="0.000" style="text-align:center; font-size:1.1rem; font-weight:bold; border:2px solid #1e2a5a; border-radius:10px; padding:10px; margin-top:8px; max-width:200px; margin-left:auto; margin-right:auto;">
-                        <small style="color:#6c757d; display:block; margin-top:5px; font-size:0.75rem;">الحد الأقصى لمبلغ التوصيل المسموح به</small>
-                    </div>
-                    <input type="hidden" id="compEmailQR">
-                    <input type="hidden" id="compWhatsQR">
-                    <input type="hidden" id="compInstaQR">
-                    <input type="hidden" id="compSnapQR">
-                    <input type="hidden" id="compFaceQR">
-                    <input type="hidden" id="compLocatQR">
-                    <input type="hidden" id="compLogo">
-                    <input type="hidden" id="compFooter">
-                    <input type="hidden" id="compCompanyLocationLink" value="">
-                </div>
-            </div>
-            <div style="padding:15px 20px; border-top:1px solid #dee2e6; text-align:center; flex-shrink:0;">
-                <button class="btn btn-info" onclick="openRegionsModal()" style="background:#17a2b8; color:white;">
-                    <i class="fas fa-map-marked-alt me-1"></i>إدارة المناطق
-                </button>
-                <button class="btn btn-secondary" onclick="closeCompanyModal()"><i class="fas fa-times me-1"></i>إغلاق</button>
-                <button class="btn btn-success" onclick="saveCompanyData()"><i class="fas fa-save me-1"></i>حفظ بيانات الشركة</button>
-            </div>
-        </div>
+          <div style="padding:16px; overflow-y:auto; flex:1;">
+  <input type="hidden" id="compIDCompany" value="" />
+  <input type="hidden" id="compPhone" />
+  <div class="row g-2 g-md-3">
+
+    <div class="col-12 col-md-6"><label>اسم الشركة</label>
+      <textarea id="compName" class="form-control" rows="2" placeholder="اسم الشركة"></textarea></div>
+
+    <div class="col-6 col-md-3"><label>رقم السجل</label><input type="text" id="compNO" class="form-control" /></div>
+    <div class="col-6 col-md-3"><label>رمز البريد</label><input type="text" id="compPO" class="form-control" /></div>
+
+    <div class="col-6 col-md-6"><label>صندوق البريد</label><input type="text" id="compPOBox" class="form-control" /></div>
+    <div class="col-6 col-md-6"><label><i class="fab fa-whatsapp"></i> واتساب الشركة</label>
+      <div class="qr-wrap">
+        <input type="text" id="compWhats" class="form-control" placeholder="رقم الواتساب" oninput="generateQR(this.value ? 'https://wa.me/'+this.value.replace(/[^0-9]/g,'') : '', 'compWhatsQRImg','compWhatsQR')" />
+        <div><img id="compWhatsQRImg" class="qr-image qr-sm" onclick="openQrZoom(this)" /><span class="qr-cap">QR Code</span></div>
+      </div></div>
+
+    <div class="col-6 col-md-6"><label><i class="fas fa-envelope"></i> ايميل الشركة</label>
+      <div class="qr-wrap">
+        <input type="email" id="compEmail" class="form-control" oninput="generateQR(this.value ? 'mailto:'+this.value : '', 'compEmailQRImg','compEmailQR')" />
+        <div><img id="compEmailQRImg" class="qr-image qr-sm" onclick="openQrZoom(this)" /><span class="qr-cap">QR Code</span></div>
+      </div></div>
+    <div class="col-6 col-md-6"><label><i class="fab fa-instagram"></i> انستجرام الشركة</label>
+      <div class="qr-wrap">
+        <input type="text" id="compInsta" class="form-control" placeholder="رابط أو اسم الحساب" oninput="generateQR(this.value, 'compInstaQRImg','compInstaQR')" />
+        <div><img id="compInstaQRImg" class="qr-image qr-sm" onclick="openQrZoom(this)" /><span class="qr-cap">QR Code</span></div>
+      </div></div>
+
+    <div class="col-6 col-md-6"><label><i class="fab fa-snapchat"></i> سناب الشركة</label>
+      <div class="qr-wrap">
+        <input type="text" id="compSnap" class="form-control" placeholder="رابط أو اسم الحساب" oninput="generateQR(this.value, 'compSnapQRImg','compSnapQR')" />
+        <div><img id="compSnapQRImg" class="qr-image qr-sm" onclick="openQrZoom(this)" /><span class="qr-cap">QR Code</span></div>
+      </div></div>
+    <div class="col-6 col-md-6"><label><i class="fab fa-facebook"></i> فيسبوك الشركة</label>
+      <div class="qr-wrap">
+        <input type="text" id="compFace" class="form-control" placeholder="رابط الصفحة" oninput="generateQR(this.value, 'compFaceQRImg','compFaceQR')" />
+        <div><img id="compFaceQRImg" class="qr-image qr-sm" onclick="openQrZoom(this)" /><span class="qr-cap">QR Code</span></div>
+      </div></div>
+
+    <!-- اللوجو والختم فوق الموقع -->
+    <div class="col-6 text-center"><label>لوجو الشركة</label><br>
+      <img id="compLogoPreview" class="comp-logo" />
+      <input type="file" accept="image/*" class="form-control form-control-sm mt-2" onchange="handleCompanyImage(event,'compLogoPreview','compLogo')"></div>
+    <div class="col-6 text-center"><label>ختم الشركة</label><br>
+      <img id="compFooterPreview" class="comp-logo" />
+      <input type="file" accept="image/*" class="form-control form-control-sm mt-2" onchange="handleCompanyImage(event,'compFooterPreview','compFooter')"></div>
+
+    <div class="col-12">
+      <label><i class="fas fa-map-marker-alt"></i> موقع الشركة</label>
+      <div class="loc-row" style="margin-bottom:8px;">
+        <input type="text" id="compLocationSearch" class="form-control" placeholder="ابحث عن موقع...">
+        <button type="button" class="btn btn-info btn-sm" onclick="searchCompanyLocation()" title="بحث"><i class="fas fa-search"></i><span> بحث</span></button>
+        <button type="button" class="btn btn-success btn-sm" onclick="useCurrentLocation()" title="الموقع الحالي"><i class="fas fa-crosshairs"></i><span> الموقع الحالي</span></button>
+      </div>
+      <div id="companyMap" style="width:100%; height:230px; border-radius:10px; border:1px solid #dee2e6;"></div>
+
+      <div class="loc-link-row" style="margin-top:8px;">
+        <input type="text" id="compLocationLink" class="form-control form-control-sm link-in" readonly placeholder="رابط الموقع">
+        <div><img id="compLocatQRImg" class="qr-image qr-sm" onclick="openQrZoom(this)" /></div>
+        <div class="deliv-box"><label><i class="fas fa-truck"></i> سقف التوصيل</label>
+          <input type="number" id="compDelivaryPrice" step="0.001" min="0" placeholder="0.000"></div>
+      </div>
     </div>
+
+    <input type="hidden" id="compEmailQR"><input type="hidden" id="compWhatsQR"><input type="hidden" id="compInstaQR">
+    <input type="hidden" id="compSnapQR"><input type="hidden" id="compFaceQR"><input type="hidden" id="compLocatQR">
+    <input type="hidden" id="compLogo"><input type="hidden" id="compFooter">
+    <input type="hidden" id="compCompanyLocationLink" value="">
+  </div>
+</div>
+<div class="comp-footer" style="padding:15px 20px; border-top:1px solid #dee2e6; flex-shrink:0;">
+  <button class="btn btn-info" onclick="openRegionsModal()" style="background:#17a2b8; color:white;"><i class="fas fa-map-marked-alt me-1"></i>إدارة المناطق</button>
+  <button class="btn btn-secondary" onclick="closeCompanyModal()"><i class="fas fa-times me-1"></i>إغلاق</button>
+  <button class="btn btn-success" onclick="saveCompanyData()"><i class="fas fa-save me-1"></i>حفظ بيانات الشركة</button>
+</div>
 
     <!-- ===== نافذة إضافة/شطب المنتج ===== -->
     <div id="addTrashModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); backdrop-filter:blur(5px); justify-content:center; align-items:center; z-index:100000; padding:15px;">
@@ -2950,12 +3033,6 @@ function renderWelcomeCards() {
         companyBtn.addEventListener('click', openCompanyModal);
         navActions.appendChild(companyBtn);
     }
-
-    const logoutBtn = document.createElement('button');
-    logoutBtn.className = 'nav-btn logout-btn-nav';
-    logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> خروج';
-    logoutBtn.addEventListener('click', logout);
-    navActions.appendChild(logoutBtn);
 
     document.getElementById('navUserName').textContent = currentUser ? currentUser.name || 'مستخدم' : 'مستخدم';
 }
@@ -4906,7 +4983,7 @@ window.onload=function(){
                         تاريخ الطباعة: ${new Date().toLocaleString('ar-EG')}
                     </p>
                     <button class="btn-print" onclick="window.print()">
-                        <i class="fas fa-print"></i> طباعة الباركودات
+                        <i class="fas fa-print"></i>الباركود
                     </button>
                 </div>
                 <div class="barcode-grid" id="barcodeGrid">
@@ -6898,23 +6975,26 @@ async function createBillFromOrder(order) {
             });
         }
 
-        async function openCompanyModal() {
-            document.getElementById('companyModal').style.display = 'flex';
-            await loadCompanyData().catch(() => {});
-            
-            if (companyInfo && companyInfo.CompLocation) {
-                document.getElementById('compLocationLink').value = companyInfo.CompLocation;
-                generateQR(companyInfo.CompLocation, 'compLocatQRImg', 'compLocatQR');
-            }
-            if (companyInfo && companyInfo.CompPlace) {
-                document.getElementById('compLocationSearch').value = companyInfo.CompPlace;
-            }
-            
-            setTimeout(() => {
-                initCompanyMap();
-                updateMapFromCompanyInfo();
-            }, 150);
-        }
+  async function openCompanyModal() {
+    const modal = document.getElementById('companyModal');
+    if (modal.parentElement !== document.body) document.body.appendChild(modal);
+    modal.style.zIndex = '100010';
+    modal.style.display = 'flex';
+    await loadCompanyData().catch(() => {});
+
+    if (companyInfo && companyInfo.CompLocation) {
+        document.getElementById('compLocationLink').value = companyInfo.CompLocation;
+        generateQR(companyInfo.CompLocation, 'compLocatQRImg', 'compLocatQR');
+    }
+    if (companyInfo && companyInfo.CompPlace) {
+        document.getElementById('compLocationSearch').value = companyInfo.CompPlace;
+    }
+
+    setTimeout(() => {
+        initCompanyMap();
+        updateMapFromCompanyInfo();
+    }, 150);
+}
 
         function closeCompanyModal() {
             document.getElementById('companyModal').style.display = 'none';
@@ -7329,7 +7409,7 @@ async function createBillFromOrder(order) {
                 CompNO: document.getElementById('compNO').value.trim(),
                 CompPO: document.getElementById('compPO').value.trim(),
                 CompPOBox: document.getElementById('compPOBox').value.trim(),
-                CompPhone: document.getElementById('compPhone').value.trim(),
+                CompPhone: document.getElementById('compWhats').value.trim() || document.getElementById('compPhone').value.trim(),
                 CompEmail: document.getElementById('compEmail').value.trim(),
                 CompEmailQR: document.getElementById('compEmailQR').value || '',
                 CompWhats: document.getElementById('compWhats').value.trim(),
@@ -7500,7 +7580,7 @@ if (result.status === 200 || result.status === 'success') {
         function updateRegionsStatus(status) {
             const statusEl = document.getElementById('regionsConnectionStatus');
             if (status === 'connected') {
-                statusEl.innerHTML = '<i class="fas fa-check-circle"></i> متصل بـ Google Sheets';
+                statusEl.innerHTML = '<i class="fas fa-check-circle"></i>';
                 statusEl.style.color = '#d4edda';
             } else if (status === 'disconnected') {
                 statusEl.innerHTML = '<i class="fas fa-exclamation-circle"></i> غير متصل';
@@ -9332,11 +9412,13 @@ const rToday = () => { const d = new Date(), p = n => String(n).padStart(2, '0')
 const rDay = v => String(v || '').substring(0, 10);
 
 const RPT_TYPES = [
-    { id: 'users',    title: 'المستخدمين', icon: 'fa-users',          perm: 'adminUsers' },
-    { id: 'bills',    title: 'الفواتير',   icon: 'fa-file-invoice',   perm: 'adminBills' },
-    { id: 'products', title: 'المنتجات',   icon: 'fa-warehouse',      perm: 'adminProducts' },
-    { id: 'orders',   title: 'الطلبات',    icon: 'fa-clipboard-list', perm: 'adminOrders' }
+    { id: 'users',     title: 'المستخدمين', icon: 'fa-users',          perm: 'adminUsers' },
+    { id: 'customers', title: 'الزبائن',    icon: 'fa-user-friends',   perm: 'adminCashier' },
+    { id: 'bills',     title: 'الفواتير',   icon: 'fa-file-invoice',   perm: 'adminBills' },
+    { id: 'products',  title: 'المنتجات',   icon: 'fa-warehouse',      perm: 'adminProducts' },
+    { id: 'orders',    title: 'الطلبات',    icon: 'fa-clipboard-list', perm: 'adminOrders' }
 ];
+
 const ORDER_ST = { Pendding: 'جديد', Confirmed: 'مؤكد', Delivered: 'تم التوصيل', Cancelled: 'ملغي' };
 
 function initReports() {
@@ -9380,11 +9462,15 @@ async function rptFetch(type) {
         try { await loadProducts(); } catch (e) { /* نستخدم المحمّل سابقاً */ }
         return allProducts.slice();
     }
+    if (type === 'customers') {
+    const r = await (await fetch('local://customers?action=read')).json();
+    return r.data || [];
+}
     return [];
 }
 
 // التقارير التي تحتاج بيانات إضافية
-const RPT_NEEDS = { users: ['users', 'bills'], bills: ['bills'], orders: ['orders'], products: ['products', 'bills'] };
+const RPT_NEEDS = { users: ['users', 'bills'], customers: ['customers', 'bills'], bills: ['bills'], orders: ['orders'], products: ['products', 'bills'] };
 
 async function setReportType(type, reload) {
     RPT.type = type;
@@ -9423,7 +9509,12 @@ function buildFilters(type, view) {
     if (type === 'users') {
         f.innerHTML = fF('بحث باسم المستخدم', fT('rfSearch', 'اسم أو هاتف...'), 'flex:1;min-width:180px;') + dates +
             fF('الترتيب', fS('rfRank', [['most', '🔼 الأكثر مبيعاً'], ['least', '🔽 الأقل مبيعاً'], ['name', 'الاسم']])) + fF('العدد', fS('rfTop', TOP));
-    } else if (type === 'bills') {
+   } else if (type === 'customers') {
+    f.innerHTML = fF('بحث', fT('rfSearch', 'اسم أو هاتف...'), 'flex:1;min-width:180px;') + dates +
+        fF('الفئة', fS('rfStatus', [['', 'الكل'], ['الفئة الماسية', 'الماسية'], ['الفئة الذهبية', 'الذهبية'], ['الفئة الفضية', 'الفضية'], ['الفئة البرونزية', 'البرونزية']])) +
+        fF('الترتيب', fS('rfRank', [['most', '🔼 الأكثر شراءً'], ['least', '🔽 الأقل شراءً'], ['count', 'الأكثر مرات'], ['name', 'الاسم']])) +
+        fF('العدد', fS('rfTop', TOP));
+        } else if (type === 'bills') {
         f.innerHTML = fF('بحث', fT('rfSearch', 'رقم الفاتورة / الزبون / الهاتف'), 'flex:1;min-width:180px;') + fF('المستخدم (الكاشير)', fT('rfUser', 'اسم المستخدم')) + dates +
             fF('الحالة', fS('rfStatus', [['', 'الكل'], ['غير مدفوع', 'غير مدفوع'], ['مدفوع جزئي', 'مدفوع جزئي'], ['مدفوع كامل', 'مدفوع كامل']])) +
             fF('الترتيب', fS('rfRank', [['new', 'الأحدث'], ['most', '🔼 الأعلى مبلغاً'], ['least', '🔽 الأقل مبلغاً']]));
@@ -9521,7 +9612,35 @@ function renderReport() {
         cols = [['المستخدم', r => r.name], ['الهاتف', r => r.phone], ['الوظيفة', r => r.job], ['عدد الفواتير', r => r.invoices, 1], ['الكمية المباعة', r => r.qty, 1],
             ['إجمالي المبيعات', r => r3(r.sales), 1], ['المدفوع', r => r3(r.paid), 1], ['المتبقي', r => r3(r.bal), 1],
             ['متوسط الفاتورة', r => r.invoices ? r3(r.sales / r.invoices) : '0.000'], ['حالة الحساب', r => r.exp]];
-    } else if (type === 'bills') {
+  } else if (type === 'customers') {
+    const custs = RPT.loaded.customers || [];
+    const bills = (RPT.loaded.bills || []).filter(b => inRange(b.BillDate, from, to));
+    const byPhone = new Map();
+    bills.forEach(b => { const k = String(b.BillPhone || '').trim(); if (k) (byPhone.get(k) || byPhone.set(k, []).get(k)).push(b); });
+    const used = new Set();
+    const mk = (c, phone, list) => ({
+        name: c ? c.CusName : (list[0] && list[0].BillCustomer) || phone, phone, loc: c ? c.CusLocation : (list[0] && list[0].BillLocation) || '',
+        cat: c ? c.CusState : '-', count: list.length, qty: list.reduce((s, b) => s + rNum(b.BillTotQNT), 0),
+        total: list.reduce((s, b) => s + rNum(b.BillTotalDelivery), 0), paid: list.reduce((s, b) => s + rNum(b.BillAdvance), 0),
+        bal: list.reduce((s, b) => s + rNum(b.BillBalance), 0),
+        last: list.reduce((m, b) => rDay(b.BillDate) > m ? rDay(b.BillDate) : m, '')
+    });
+    let all = custs.map(c => { const p = String(c.CusPhone || '').trim(); used.add(p); return mk(c, p, byPhone.get(p) || []); });
+    byPhone.forEach((l, p) => { if (!used.has(p)) all.push(mk(null, p, l)); });
+    rows = all.filter(r => has(r.name, r.phone) && (!st || r.cat === st) && (!(from || to) || r.count > 0));
+    if (rank === 'name') rows.sort((a, b) => String(a.name).localeCompare(String(b.name), 'ar'));
+    else if (rank === 'count') rows.sort((a, b) => b.count - a.count);
+    else rows.sort((a, b) => rank === 'least' ? a.total - b.total : b.total - a.total);
+    if (top > 0) rows = rows.slice(0, top);
+    const sum = k => rows.reduce((s, r) => s + r[k], 0);
+    summary = [['الزبائن', rows.length], ['مرات الشراء', sum('count')], ['الكمية', sum('qty')],
+        ['مبلغ الشراء', r3(sum('total')) + ' ر.ع'], ['المدفوع', r3(sum('paid')) + ' ر.ع'], ['المتبقي', r3(sum('bal')) + ' ر.ع']];
+    cols = [['الزبون', r => r.name], ['الهاتف', r => r.phone], ['الموقع', r => r.loc], ['الفئة', r => r.cat],
+        ['مرات الشراء', r => r.count, 1], ['الكمية', r => r.qty, 1], ['مبلغ الشراء', r => r3(r.total), 1],
+        ['المدفوع', r => r3(r.paid), 1], ['المتبقي', r => r3(r.bal), 1],
+        ['متوسط الفاتورة', r => r.count ? r3(r.total / r.count) : '0.000'], ['آخر شراء', r => r.last || '-']];
+  
+        } else if (type === 'bills') {
         let list = (RPT.loaded.bills || []).filter(b => has(b.BillNo, b.BillCustomer, b.BillPhone) && (!userTerm || lc(b.BillCashair).includes(userTerm)) &&
             inRange(b.BillDate, from, to));
         // تجميع حسب الحالة (قبل فلتر الحالة ليظهر التوزيع كاملاً)
@@ -9793,7 +9912,7 @@ function printReport() {
 'ربط مجلد التخزين':'Link storage folder','رقم الطلب':'Order No.','رقم الفاتورة':'Invoice No.','رقم المدني':'Civil ID','رقم المنزل، أقرب معلم، أي ملاحظة':'House number, nearest landmark, any note','رقم الهاتف مطلوب':'Phone number is required',
 'رقم الواتساب':'WhatsApp number','رقم سجل الشركة':'Company registration no.','رقم:':'No.:','رمز البريد':'Postal code','زبون':'Customer','زبون جديد':'New customer','زبون نقدي':'Cash customer','سجل':'Record',
 'سعر البيع':'Selling price','سعر الشراء':'Purchase price','سناب شات الشركة':'Company Snapchat','سيتم استبدال كل البيانات الحالية بالنسخة الاحتياطية':'All current data will be replaced by the backup','شراء':'Purchase',
-'شركة السوبر ماركت':'Supermarket Company','شيك':'Cheque','صندوق البريد':'P.O. Box','ضع الباركود في وسط الإطار':'Place the barcode in the middle of the frame','طباعة':'Print','طباعة الباركود':'Print barcode',
+'شركة السوبر ماركت':'Supermarket Company','شيك':'Cheque','صندوق البريد':'P.O. Box','ضع الباركود في وسط الإطار':'Place the barcode in the middle of the frame','طباعة':'Print',' الباركود':' barcode',
 'طباعة الجدول':'Print table','طباعة باركود المنتجات المفلترة':'Print barcodes of filtered products','عامل':'Worker','عدا الملغي':'Except cancelled','عدد السجلات:':'Records:','عدد الطلبات':'Number of orders',
 'عدد الطلبات:':'Number of orders:','عدد الفواتير':'Number of invoices','عدد الفواتير المشمولة':'Invoices included','عدد الفواتير:':'Number of invoices:','عدد المستخدمين':'Number of users','عدد المستخدمين:':'Number of users:',
 'عدد المشتريات:':'Purchases count:','عدد المنتجات':'Number of products','عدد المنتجات:':'Number of products:','عدد الوظائف:':'Jobs count:','عددالشراء':'Purchases','عرض':'Display','عرض أول':'Showing first','عرض طلباتي':'View my orders',
@@ -9803,7 +9922,7 @@ function printReport() {
 'لا توجد منتجات للمعاينة':'No products to preview','لا توجد نتائج':'No results','لا يوجد زبائن':'No customers','للإغلاق':'to close','للتوصيل المجاني':'for free delivery','للحصول على توصيل مجاني':'to get free delivery',
 'لوجو الشركة':'Company logo','ليس لديك صلاحية لإضافة مستخدمين':'You do not have permission to add users','ليس لديك صلاحية لعرض أي تقرير':'You do not have permission to view any report','ليس لديك صلاحية لعرض المستخدمين':'You do not have permission to view users',
 'ماركت':'Market','مبلغ التوصيل':'Delivery amount','مبلغ الشراء':'Purchase amount','متابعة؟':'Continue?','متوسط الفاتورة':'Average invoice','متوفر':'In stock','مجاناً':'Free','محاسب':'Accountant','مخزون منخفض':'Low stock',
-'مدخل بيانات':'Data entry','مدفوع جزئي':'Partially paid','مدفوع كامل':'Fully paid','مرحباً':'Welcome','مسح':'Clear','مسح الباركود':'Scan barcode','مسح الباركود بالكاميرا':'Scan barcode with camera','معاينة':'Preview',
+'مدخل بيانات':'Data entry','مدفوع جزئي':'Partially paid','مدفوع كامل':'Fully paid','مرحباً':'Welcome','مسح الباركود':'Scan barcode','مسح الباركود بالكاميرا':'Scan barcode with camera','معاينة':'Preview',
 'مفعّل':'Enabled','مكبر':'Zoomed','ملاحظات':'Notes','من':'From','من تاريخ':'From date','منتج':'Product','منتج في':'products in','منتهي':'Expired','منخفض':'Low','مورد':'Supplier','موظف':'Employee',
 'موقع الزبون':'Customer location','موقع الشركة':'Company location','نسبة التخفيض':'Discount %','نسبة الضريبة':'VAT %','نسخ احتياطي':'Backup','نظام إدارة السوبر ماركت':'Supermarket Management System','نفد':'Out of stock',
 'نفد المخزون':'Out of stock','نفدت الكمية:':'Out of stock:','نوع التقرير':'Report type','هاتف الزبون':'Customer phone','هاتف الزبون مطلوب':'Customer phone is required','هاتف الشركة':'Company phone',
