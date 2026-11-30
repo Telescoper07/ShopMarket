@@ -855,7 +855,25 @@ html[lang="ar"] #products-table th .en,
 html[lang="en"] #products-table th .ar,
 html[lang="ar"] #productsTable th .en,
 html[lang="en"] #productsTable th .ar{display:none}
-
+/* ===== نافذة الزبائن ===== */
+#customers .table-responsive-wrapper{max-height:calc(100vh - 320px);overflow:auto;-webkit-overflow-scrolling:touch;position:relative;border:1px solid #dee2e6;border-radius:8px}
+#customers .table-responsive-wrapper thead th{position:sticky;top:0;z-index:10;background:#1e2a5a;box-shadow:0 2px 4px rgba(0,0,0,.1)}
+#customers .summary-bar{position:sticky;bottom:0;z-index:20;margin-top:0;border-radius:0 0 8px 8px;box-shadow:0 -4px 12px rgba(0,0,0,.15)}
+#customers .table{min-width:760px}
+@media (max-width:576px){
+  #customers .table-responsive-wrapper{max-height:calc(100vh - 380px)}
+  #customers .filter-bar{flex-direction:row !important;flex-wrap:nowrap;align-items:center;gap:4px;padding:6px}
+  #customers .filter-bar .filter-group{flex:1 1 0 !important;min-width:0;gap:0}
+  #customers .filter-bar .filter-group:first-child{flex:2 1 0 !important}
+  #customers .filter-bar .filter-group:last-child{flex:0 0 auto !important}
+  #customers .filter-bar label{display:none}
+  #customers .filter-bar input,#customers .filter-bar select{min-width:0;width:100%;padding:4px;font-size:.68rem}
+  #customers .summary-bar{flex-direction:row !important;flex-wrap:nowrap;gap:4px;padding:6px 4px;align-items:stretch}
+  #customers .summary-item{flex:1 1 0;min-width:0;flex-direction:column;gap:1px;text-align:center}
+  #customers .summary-item .label{font-size:.58rem;line-height:1.2}
+  #customers .summary-item .label i{display:none}
+  #customers .summary-item .value{font-size:.75rem}
+}
 
 
 
@@ -1913,6 +1931,7 @@ async function ensureFolder() {
     <li class="nav-item"><a class="nav-link" id="storage-tab" data-bs-toggle="tab" href="#storage" role="tab"><i class="fas fa-warehouse me-1"></i>المنتجات</a></li>
     <li class="nav-item"><a class="nav-link" id="orders-tab" data-bs-toggle="tab" href="#orders" role="tab"><i class="fas fa-clipboard-list me-1"></i>الطلبات</a></li>
     <li class="nav-item"><a class="nav-link" id="cashier-tab" data-bs-toggle="tab" href="#cashier" role="tab"><i class="fas fa-cash-register me-1"></i>الكاشير</a></li>
+   <li class="nav-item"><a class="nav-link" id="customers-tab" data-bs-toggle="tab" href="#customers" role="tab"><i class="fas fa-user-friends me-1"></i>الزبائن</a></li>
     <li class="nav-item"><a class="nav-link" id="reports-tab" data-bs-toggle="tab" href="#reports" role="tab"><i class="fas fa-chart-line me-1"></i>التقارير</a></li>
     <li class="nav-item"><a class="nav-link" id="bills-tab" data-bs-toggle="tab" href="#bills" role="tab"><i class="fas fa-file-invoice me-1"></i>الفواتير</a></li>
 </ul>
@@ -2236,7 +2255,67 @@ async function ensureFolder() {
     </div>
 </div>
         
+<!-- ===== نافذة الزبائن ===== -->
+<div class="tab-pane fade" id="customers" role="tabpanel">
+    <div class="card">
+        <div class="card-header"><i class="fas fa-user-friends me-2"></i>إدارة الزبائن
+            <button class="btn btn-outline-secondary btn-sm" id="loadCustomersBtn"><i class="fas fa-sync me-1"></i>تحديث</button>
+            <span class="badge bg-secondary" id="customerCount">عدد الزبائن: 0</span>
+        </div>
+        <div class="card-body">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label><i class="fas fa-search"></i></label>
+                    <input type="text" id="searchCustomerInput" placeholder="بحث بالاسم أو الهاتف أو الرقم المدني..." />
+                </div>
+                <div class="filter-group">
+                    <label><i class="fas fa-medal"></i> الفئة</label>
+                    <select id="filterCustomerState">
+                        <option value="">جميع الفئات</option>
+                        <option value="الفئة الماسية">الفئة الماسية</option>
+                        <option value="الفئة الذهبية">الفئة الذهبية</option>
+                        <option value="الفئة الفضية">الفئة الفضية</option>
+                        <option value="الفئة البرونزية">الفئة البرونزية</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <button class="btn btn-sm btn-outline-secondary" id="clearCustomerFiltersBtn"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
 
+            <div id="customerFormStatus" class="alert alert-warning" style="display:none;">
+                <i class="fas fa-edit me-2"></i>
+                <span id="customerFormStatusText">جاري تعديل الزبون</span>
+                <button class="btn btn-outline-danger btn-sm" id="cancelCustomerEditBtn"><i class="fas fa-times me-1"></i>إلغاء التعديل</button>
+            </div>
+
+            <div class="table-responsive-wrapper">
+                <table class="table table-bordered table-hover" id="customersTable">
+                    <thead>
+                        <tr>
+                            <th style="min-width:40px;">#</th>
+                            <th style="min-width:110px;">الرقم المدني (ID)</th>
+                            <th style="min-width:150px;">الاسم</th>
+                            <th style="min-width:120px;">رقم الهاتف</th>
+                            <th style="min-width:150px;">الموقع</th>
+                            <th style="min-width:130px;">الفئة</th>
+                            <th style="min-width:110px;">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="summary-bar" id="customerSummaryBar">
+                <div class="summary-item"><span class="label"><i class="fas fa-users"></i> إجمالي الزبائن:</span><span class="value" id="totalCustomers">0</span></div>
+                <div class="summary-item"><span class="label"><i class="fas fa-gem"></i> الماسية:</span><span class="value" id="totalCusDiamond">0</span></div>
+                <div class="summary-item"><span class="label"><i class="fas fa-crown"></i> الذهبية:</span><span class="value" id="totalCusGold">0</span></div>
+                <div class="summary-item"><span class="label"><i class="fas fa-medal"></i> الفضية:</span><span class="value" id="totalCusSilver">0</span></div>
+                <div class="summary-item"><span class="label"><i class="fas fa-award"></i> البرونزية:</span><span class="value" id="totalCusBronze">0</span></div>
+            </div>
+        </div>
+    </div>
+</div>
 
     <div class="tab-pane fade" id="cashier" role="tabpanel">
     <div class="card">
@@ -2958,6 +3037,7 @@ const WINDOWS = [
     { id: 'bills',   icon: 'fa-file-invoice',   title: 'الفواتير',   permission: 'adminBills' },
     { id: 'cashier', icon: 'fa-cash-register',  title: 'الكاشير',    permission: 'adminCashier' },
     { id: 'reports', icon: 'fa-chart-line',     title: 'التقارير',   permission: 'adminReports' },
+        { id: 'customers', icon: 'fa-user-friends', title: 'الزبائن', permission: 'adminCashier' },
     { id: 'store',   icon: 'fa-store',          title: 'المتجر',     permission: 'adminStore', isExternal: true, url: 'store.html' }
 ];
 
@@ -3062,7 +3142,7 @@ function renderWelcomeCards() {
                 }
             });
             
-           const tabIds = ['users', 'storage', 'orders', 'bills', 'cashier', 'reports'];
+          const tabIds = ['users', 'storage', 'orders', 'bills', 'cashier', 'customers', 'reports'];
             tabIds.forEach(id => {
                 const tab = document.getElementById(id + '-tab');
                 const pane = document.getElementById(id);
@@ -9935,7 +10015,7 @@ function printReport() {
 'ضريبة':'VAT','حذف':'Delete','تعديل':'Edit','المنتجات':'Products','الفواتير':'Invoices','الطلبات':'Orders','المستخدمين':'Users','الكاشير':'Cashier','الشركة':'Company','المتجر':'Store'
 };
   for (const k in D2) if (!(k in D)) D[k] = D2[k];
-  Object.assign(D, {'مطابقة للبحث':'matching the search','لا توجد فواتير':'No invoices','جاري الاتصال':'Connecting','جاري تحميل البيانات':'Loading data','ابحث عن':'Search for','عن':'for','الصورة':'image','صورة':'image','آخر حفظ':'Last save'});
+  Object.assign(D, {'مطابقة للبحث':'matching the search','لا توجد فواتير':'No invoices','جاري الاتصال':'Connecting','جاري تحميل البيانات':'Loading data','ابحث عن':'Search for','عن':'for','الصورة':'image','صورة':'image','آخر حفظ':'Last save','الزبائن':'Customers','إدارة الزبائن':'Customers Management','جميع الفئات':'All tiers','الرقم المدني (ID)':'Civil ID','إجمالي الزبائن:':'Total customers:','عدد الزبائن:':'Customers count:','الماسية:':'Diamond:','الذهبية:':'Gold:','الفضية:':'Silver:','البرونزية:':'Bronze:'});
   const AR = '\\u0600-\\u06FF';
   const PH = new RegExp('(?<![' + AR + '])(' + Object.keys(D).filter(k => /[\u0600-\u06FF]/.test(k) && k.length >= 2).sort((a, b) => b.length - a.length)
     .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![' + AR + '])', 'g');
@@ -10038,6 +10118,228 @@ function printReport() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
+/* ===================== نافذة الزبائن ===================== */
+let custAll = [], custFiltered = [], custEditingId = null;
+const CUST_CATS = ['الفئة الماسية', 'الفئة الذهبية', 'الفئة الفضية', 'الفئة البرونزية'];
+const custEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const custEl = id => document.getElementById(id);
+
+async function custApi(action, data) {
+    const url = 'local://customers?action=' + encodeURIComponent(action);
+    const init = data ? { method: 'POST', body: JSON.stringify(Object.assign({ action: action }, data)) } : undefined;
+    const json = await (await fetch(url, init)).json();
+    if (json.status !== 'success') throw new Error(json.message || 'حدث خطأ');
+    return json;
+}
+
+async function loadCustomers() {
+    const tbody = custEl('customersTableBody');
+    if (!tbody) return;
+    tbody.querySelectorAll('tr:not(#customerInputRow)').forEach(r => r.remove());
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td colspan="7" class="text-center"><span class="spinner-border spinner-border-sm me-2"></span>جار التحميل...</td>';
+    tbody.appendChild(tr);
+    try {
+        const r = await custApi('read');
+        custAll = r.data || [];
+        applyCustomerFilters();
+    } catch (e) {
+        tbody.querySelectorAll('tr:not(#customerInputRow)').forEach(x => x.remove());
+        const er = document.createElement('tr');
+        er.innerHTML = '<td colspan="7" class="text-center text-danger">' + custEsc(e.message) + '</td>';
+        tbody.appendChild(er);
+    }
+}
+
+function applyCustomerFilters() {
+    const term = (custEl('searchCustomerInput').value || '').trim().toLowerCase();
+    const cat = custEl('filterCustomerState').value;
+    custFiltered = custAll.filter(c => {
+        if (cat && c.CusState !== cat) return false;
+        if (!term) return true;
+        return [c.CusName, c.CusPhone, c.CusID, c.CusLocation].some(v => String(v || '').toLowerCase().includes(term));
+    });
+    renderCustomersTable(custFiltered);
+    updateCustomerSummary(custFiltered);
+}
+
+function ensureCustomerInputRow() {
+    let row = custEl('customerInputRow');
+    if (row) return row;
+    row = document.createElement('tr');
+    row.className = 'input-row';
+    row.id = 'customerInputRow';
+    row.innerHTML =
+        '<td><span class="badge bg-success">جديد</span></td>' +
+        '<td><input type="text" id="inputCusID" class="form-control form-control-sm" placeholder="الرقم المدني" /></td>' +
+        '<td><input type="text" id="inputCusName" class="form-control form-control-sm" placeholder="الاسم *" /></td>' +
+        '<td><input type="text" id="inputCusPhone" class="form-control form-control-sm" placeholder="الهاتف *" /></td>' +
+        '<td><input type="text" id="inputCusLocation" class="form-control form-control-sm" placeholder="الموقع" /></td>' +
+        '<td><select id="inputCusState" class="form-select form-select-sm">' +
+            CUST_CATS.map(c => '<option value="' + c + '"' + (c === 'الفئة الفضية' ? ' selected' : '') + '>' + c + '</option>').join('') +
+        '</select></td>' +
+        '<td><button class="btn btn-primary btn-sm w-100 add-row-btn" id="addCustomerBtn"><i class="fas fa-plus"></i> إضافة</button></td>';
+    custEl('customersTableBody').prepend(row);
+    custEl('addCustomerBtn').addEventListener('click', saveCustomerFromRow);
+    row.querySelectorAll('input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveCustomerFromRow(); } }));
+    return row;
+}
+
+function renderCustomersTable(list) {
+    const tbody = custEl('customersTableBody');
+    ensureCustomerInputRow();
+    tbody.querySelectorAll('tr:not(#customerInputRow)').forEach(r => r.remove());
+    if (!list.length) {
+        const e = document.createElement('tr');
+        e.innerHTML = '<td colspan="7" class="text-center text-muted">لا يوجد زبائن مطابقين للبحث</td>';
+        tbody.appendChild(e);
+    } else {
+        const frag = document.createDocumentFragment();
+        list.forEach((c, i) => {
+            const tr = document.createElement('tr');
+            tr.dataset.id = c.id;
+            if (String(c.id) === String(custEditingId)) tr.style.backgroundColor = '#fff3cd';
+            tr.innerHTML =
+                '<td>' + (i + 1) + '</td>' +
+                '<td>' + custEsc(c.CusID || '-') + '</td>' +
+                '<td>' + custEsc(c.CusName) + '</td>' +
+                '<td style="direction:ltr;">' + custEsc(c.CusPhone) + '</td>' +
+                '<td>' + custEsc(c.CusLocation || '-') + '</td>' +
+                '<td>' + custEsc(c.CusState || '-') + '</td>' +
+                '<td class="action-btns">' +
+                    '<button class="btn btn-warning btn-sm edit-cus-btn" data-id="' + custEsc(c.id) + '" title="تعديل"><i class="fas fa-edit"></i></button>' +
+                    '<button class="btn btn-danger btn-sm delete-cus-btn" data-id="' + custEsc(c.id) + '" title="حذف"><i class="fas fa-trash"></i></button>' +
+                '</td>';
+            frag.appendChild(tr);
+        });
+        tbody.appendChild(frag);
+    }
+    custEl('customerCount').textContent = 'عدد الزبائن: ' + list.length;
+}
+
+function updateCustomerSummary(list) {
+    const n = cat => list.filter(c => c.CusState === cat).length;
+    custEl('totalCustomers').textContent = list.length;
+    custEl('totalCusDiamond').textContent = n('الفئة الماسية');
+    custEl('totalCusGold').textContent = n('الفئة الذهبية');
+    custEl('totalCusSilver').textContent = n('الفئة الفضية');
+    custEl('totalCusBronze').textContent = n('الفئة البرونزية');
+}
+
+function clearCustomerInputRow() {
+    ['inputCusID', 'inputCusName', 'inputCusPhone', 'inputCusLocation'].forEach(id => custEl(id).value = '');
+    custEl('inputCusState').value = 'الفئة الفضية';
+    const b = custEl('addCustomerBtn');
+    b.innerHTML = '<i class="fas fa-plus"></i> إضافة';
+    b.className = 'btn btn-primary btn-sm w-100 add-row-btn';
+}
+
+async function saveCustomerFromRow() {
+    const data = {
+        CusID: custEl('inputCusID').value.trim(),
+        CusName: custEl('inputCusName').value.trim(),
+        CusPhone: custEl('inputCusPhone').value.trim(),
+        CusLocation: custEl('inputCusLocation').value.trim(),
+        CusState: custEl('inputCusState').value
+    };
+    if (!data.CusName) { alert('اسم الزبون مطلوب'); custEl('inputCusName').focus(); return; }
+    if (!data.CusPhone) { alert('هاتف الزبون مطلوب'); custEl('inputCusPhone').focus(); return; }
+    // منع تكرار الهاتف أيضاً عند التعديل
+    if (custAll.some(c => String(c.CusPhone) === data.CusPhone && String(c.id) !== String(custEditingId))) {
+        alert('رقم الهاتف مسجل لزبون آخر'); return;
+    }
+    showLoading();
+    try {
+        if (custEditingId) {
+            await custApi('update', Object.assign({ id: custEditingId }, data));
+            const old = custAll.find(c => String(c.id) === String(custEditingId));
+            if (old) Object.assign(old, data);
+            cancelCustomerEdit();
+            showNotification('✅ تم تحديث بيانات الزبون', 'success');
+        } else {
+            const r = await custApi('create', data);
+            custAll.unshift(r.data[0]);
+            clearCustomerInputRow();
+            showNotification('✅ تمت إضافة الزبون', 'success');
+        }
+        applyCustomerFilters();
+    } catch (e) {
+        alert(e.message);
+    } finally {
+        hideLoading();
+    }
+}
+
+function loadCustomerForEdit(id) {
+    const c = custAll.find(x => String(x.id) === String(id));
+    if (!c) { alert('الزبون غير موجود'); return; }
+    custEditingId = c.id;
+    custEl('inputCusID').value = c.CusID || '';
+    custEl('inputCusName').value = c.CusName || '';
+    custEl('inputCusPhone').value = c.CusPhone || '';
+    custEl('inputCusLocation').value = c.CusLocation || '';
+    custEl('inputCusState').value = c.CusState || 'الفئة الفضية';
+    const b = custEl('addCustomerBtn');
+    b.innerHTML = '<i class="fas fa-edit"></i> تحديث';
+    b.className = 'btn btn-warning btn-sm w-100 add-row-btn';
+    custEl('customerFormStatus').style.display = 'block';
+    custEl('customerFormStatusText').textContent = 'جاري تعديل: ' + (c.CusName || '');
+    const row = custEl('customerInputRow');
+    row.classList.add('edit-mode');
+    document.querySelectorAll('#customersTableBody tr[data-id]').forEach(r => {
+        r.style.backgroundColor = String(r.dataset.id) === String(c.id) ? '#fff3cd' : '';
+    });
+    const wrap = row.closest('.table-responsive-wrapper');
+    if (wrap) wrap.scrollTo({ top: 0, behavior: 'smooth' });
+    row.classList.remove('row-flash-edit'); void row.offsetWidth; row.classList.add('row-flash-edit');
+    custEl('inputCusName').focus();
+}
+
+function cancelCustomerEdit() {
+    custEditingId = null;
+    clearCustomerInputRow();
+    custEl('customerFormStatus').style.display = 'none';
+    custEl('customerInputRow').classList.remove('edit-mode');
+    document.querySelectorAll('#customersTableBody tr[data-id]').forEach(r => r.style.backgroundColor = '');
+}
+
+async function deleteCustomer(id) {
+    const c = custAll.find(x => String(x.id) === String(id));
+    if (!c || !confirm('حذف الزبون "' + (c.CusName || '') + '"؟')) return;
+    showLoading();
+    try {
+        await custApi('delete', { id: id });
+        custAll = custAll.filter(x => String(x.id) !== String(id));
+        if (String(custEditingId) === String(id)) cancelCustomerEdit();
+        applyCustomerFilters();
+        showNotification('✅ تم حذف الزبون', 'success');
+    } catch (e) {
+        alert(e.message);
+    } finally {
+        hideLoading();
+    }
+}
+
+custEl('customersTableBody').addEventListener('click', e => {
+    const ed = e.target.closest('.edit-cus-btn'), del = e.target.closest('.delete-cus-btn');
+    if (ed) loadCustomerForEdit(ed.dataset.id);
+    else if (del) deleteCustomer(del.dataset.id);
+});
+custEl('searchCustomerInput').addEventListener('input', applyCustomerFilters);
+custEl('filterCustomerState').addEventListener('change', applyCustomerFilters);
+custEl('clearCustomerFiltersBtn').addEventListener('click', () => {
+    custEl('searchCustomerInput').value = '';
+    custEl('filterCustomerState').value = '';
+    applyCustomerFilters();
+});
+custEl('loadCustomersBtn').addEventListener('click', () => { if (custEditingId) cancelCustomerEdit(); loadCustomers(); });
+custEl('cancelCustomerEditBtn').addEventListener('click', cancelCustomerEdit);
+ensureCustomerInputRow();
+
+
+
+
+    
 </script>
         <!-- ============ شريط تثبيت التطبيق ============ -->
 <div id="installBar">
